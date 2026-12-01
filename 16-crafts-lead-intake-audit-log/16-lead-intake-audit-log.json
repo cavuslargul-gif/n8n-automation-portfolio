@@ -1,0 +1,281 @@
+{
+  "name": "Lead-Intake & Consent-Log (Audit-Hash-Chain)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Lead-Intake mit Audit-Log\n\nFormular rein → Einwilligung geprüft → pseudonymisiert → revisionssicher protokolliert.\n\n**Voraussetzungen:**\n- `schema.sql` eingespielt\n- Postgres-Credential auf Rolle `n8n_app`\n- Header-Auth-Credential am Node „Formular-Eingang“ (z. B. Header `X-Lead-Token`, Wert 32+ Zeichen)\n- Crypto-Credential am Node „Lead pseudonymisieren“ mit dem HMAC-Secret (32+ Zeichen, NICHT in der DB)\n- Env `TENANT_ID` pro Instanz gesetzt (der Mandant kommt nie aus dem Request)",
+        "height": 360,
+        "width": 420,
+        "color": 4
+      },
+      "id": "note-0000-0000-4000-8000-000000000001",
+      "name": "Übersicht",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000001",
+      "name": "Formular-Eingang",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -100,
+        0
+      ],
+      "webhookId": "your-webhook-id"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Validieren, normalisieren, IP kürzen.\n// Klartext-Kontaktdaten gehen NUR als `identifier` weiter und werden\n// im nächsten Node sofort zum HMAC. Sie landen nie in der Datenbank.\n\n// Mandant kommt aus der Instanz-Konfiguration (eine Instanz pro Betrieb),\n// NIE aus dem Request: sonst könnte ein Absender in fremde Ketten schreiben.\n// Ein tenant_id-Feld im Body wird bewusst ignoriert.\nconst tenantId = String($env.TENANT_ID ?? '').trim();\nif (!tenantId) {\n  throw new Error('TENANT_ID ist in der Instanz-Konfiguration nicht gesetzt');\n}\n\nconst truthy = (v) => v === true || v === 'true' || v === 'on' || v === 1 || v === '1';\n\n// Telefonnummer -> E.164 (+491700000000). Ohne einheitliches Format\n// ergeben \"0170 ...\" und \"+49 170 ...\" verschiedene HMACs, und die\n// Duplikaterkennung über lead_ref greift nicht.\n// Annahme: Nummern ohne Ländervorwahl sind deutsch (Formular eines DE-Betriebs).\nconst DEFAULT_CC = '49';\nfunction toE164(raw) {\n  let s = String(raw ?? '').trim();\n  if (!s) return '';\n  s = s.replace(/\\(0\\)/g, '');            // \"+49 (0) 170 ...\" -> Trunk-Null raus\n  s = s.replace(/[^\\d+]/g, '');          // Leerzeichen, Striche, Klammern, Slashes\n  if (s.startsWith('00')) s = '+' + s.slice(2);\n  else if (s.startsWith('0')) s = '+' + DEFAULT_CC + s.slice(1);\n  if (s.startsWith('+' + DEFAULT_CC + '0')) s = '+' + DEFAULT_CC + s.slice(DEFAULT_CC.length + 2);\n  return /^\\+[1-9]\\d{6,14}$/.test(s) ? s : null;  // null = nicht als Nummer erkennbar\n}\n\nconst out = [];\n\nfor (const item of $input.all()) {\n  const body = item.json.body ?? {};\n  const headers = item.json.headers ?? {};\n\n  const email = String(body.email ?? '').trim().toLowerCase();\n  const phone = toE164(body.phone);\n  const identifier = phone || email;\n\n  const optInPrivacy = truthy(body.opt_in_privacy);\n  const optInMarketing = truthy(body.opt_in_marketing);\n  const consentVersion = String(body.consent_version ?? '').trim();\n\n  // IP nach DSK-Empfehlung kürzen: IPv4 letztes Oktett, IPv6 auf /48.\n  // x-forwarded-for ist nur vertrauenswürdig, weil der Reverse Proxy davor steht.\n  const rawIp = String(headers['x-forwarded-for'] ?? '').split(',')[0].trim();\n  let ipAnon = '';\n  if (rawIp.includes(':')) {\n    ipAnon = rawIp.split(':').slice(0, 3).join(':') + '::';\n  } else if (rawIp) {\n    const o = rawIp.split('.');\n    if (o.length === 4) ipAnon = `${o[0]}.${o[1]}.${o[2]}.0`;\n  }\n\n  const errors = [];\n  if (phone === null) errors.push('phone_invalid');\n  else if (!identifier) errors.push('phone_or_email_required');\n  if (!optInPrivacy) errors.push('privacy_consent_required');\n  if (!consentVersion) errors.push('consent_version_required');\n\n  out.push({\n    json: {\n      valid: errors.length === 0,\n      errors,\n      identifier: identifier || '',\n      tenant_id: tenantId,\n      consent_version: consentVersion,\n      payload: {\n        opt_in_privacy: optInPrivacy,\n        opt_in_marketing: optInMarketing,\n        form_source_url: String(body.form_source_url ?? '').slice(0, 255),\n        ip_anon: ipAnon,\n        user_agent: String(headers['user-agent'] ?? '').slice(0, 200),\n        urgency_hint: String(body.subject ?? '').slice(0, 120)\n      }\n    }\n  });\n}\n\nreturn out;"
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000002",
+      "name": "Prüfen & Normalisieren",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        120,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-consent",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000003",
+      "name": "Einwilligung erteilt?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.identifier }}",
+        "dataPropertyName": "lead_ref",
+        "encoding": "hex"
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000004",
+      "name": "Lead pseudonymisieren",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        580,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO lead_audit_event (tenant_id, lead_ref, event_type, consent_version, payload)\nVALUES ($1, $2, $3, $4, $5::jsonb)\nRETURNING event_id, event_ts, row_hash;",
+        "options": {
+          "queryReplacement": "={{ [$json.tenant_id, $json.lead_ref, 'form_submitted', $json.consent_version, JSON.stringify($json.payload)] }}"
+        }
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000005",
+      "name": "Event protokollieren",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        800,
+        -100
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'accepted', event_id: $json.event_id }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000006",
+      "name": "201 Angenommen",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'error', message: 'Protokollierung fehlgeschlagen' }) }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000007",
+      "name": "500 Logging-Fehler",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'rejected', errors: $json.errors }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000008",
+      "name": "400 Abgelehnt",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        580,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "**Ohne Einwilligung wird nichts gespeichert.**\n\nKein Datensatz, kein Log-Eintrag — Datenminimierung nach Art. 5 DSGVO. Der Absender bekommt 400 und die Liste der fehlenden Felder zurück.",
+        "height": 200,
+        "width": 300,
+        "color": 3
+      },
+      "id": "note-0000-0000-4000-8000-000000000002",
+      "name": "Hinweis Ablehnung",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        420,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "**Hier hängt sich Scheibe 2 an.**\n\nNach dem `form_submitted`-Event geht es weiter mit Dringlichkeits-Klassifikation (Qwen) und Voice-Rückruf. Jeder weitere Schritt schreibt ein eigenes Event in dieselbe Kette — niemals ein UPDATE.",
+        "height": 220,
+        "width": 320,
+        "color": 5
+      },
+      "id": "note-0000-0000-4000-8000-000000000003",
+      "name": "Hinweis Fortsetzung",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -420
+      ]
+    }
+  ],
+  "connections": {
+    "Formular-Eingang": {
+      "main": [
+        [
+          {
+            "node": "Prüfen & Normalisieren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prüfen & Normalisieren": {
+      "main": [
+        [
+          {
+            "node": "Einwilligung erteilt?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Einwilligung erteilt?": {
+      "main": [
+        [
+          {
+            "node": "Lead pseudonymisieren",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "400 Abgelehnt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead pseudonymisieren": {
+      "main": [
+        [
+          {
+            "node": "Event protokollieren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Event protokollieren": {
+      "main": [
+        [
+          {
+            "node": "201 Angenommen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "500 Logging-Fehler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "all"
+  }
+}
