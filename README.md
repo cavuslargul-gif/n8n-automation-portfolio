@@ -38,6 +38,7 @@ Workflows that don't belong to one specific domain — they sit underneath or al
 | 13b | Compliance & Error Handling | Dead-Letter Queue Replay (for 13) | Manual Trigger, n8n Data Table, Execute Workflow, Loop (Split in Batches) |
 | 14a/14b | Compliance & Error Handling | Error Handling Main/Sub Pattern | Schedule Trigger, Set, Stop and Error, Error Trigger |
 | 15 | Compliance & Error Handling | Heartbeat Monitor for Daily Admin Run | Schedule Trigger, n8n Data Table, Set, Merge, Code, IF Node, Gmail |
+| 16 | Compliance & Data Protection | Lead Intake with Consent Check and Tamper-Evident Audit Log (Postgres hash chain, HMAC pseudonymization, automated test script) | n8n Webhook (Header Auth), Code, IF Node, Crypto, Postgres |
 
 **Note on error handling:** Workflows 13 and 14 cover error handling in depth — a central audit-log 
 handler (13) and an alternative Main/Sub extraction pattern (14). Workflows 05, 07 and the 09 eval 
