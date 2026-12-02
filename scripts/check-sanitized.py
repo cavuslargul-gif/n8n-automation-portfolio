@@ -56,12 +56,12 @@ def walk(obj, path, findings, text):
     if isinstance(obj, dict):
         name = obj.get("name")
         if isinstance(name, str) and SECRET_HEADER.match(name) and "value" in obj and not is_placeholder(obj["value"]):
-            findings.append((path, 0, f"header '{name}' with literal value: {str(obj['value'])[:12]}..."))
+            findings.append((path, 0, f"header '{name}' with literal value ({len(str(obj['value']))} chars)"))
         for k, v in obj.items():
             if k == "pinData" and v:
                 findings.append((path, 0, f"pinData not empty (nodes: {', '.join(list(v)[:5])}), may hold real execution data"))
             elif isinstance(v, str) and SECRET_HEADER.match(k) and not is_placeholder(v):
-                findings.append((path, 0, f"header '{k}' with literal value: {v[:12]}..."))
+                findings.append((path, 0, f"header '{k}' with literal value ({len(v)} chars)"))
             elif k == "credentials" and isinstance(v, dict):
                 for ctype, c in v.items():
                     cid = c.get("id", "") if isinstance(c, dict) else ""
