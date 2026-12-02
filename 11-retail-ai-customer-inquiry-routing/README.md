@@ -15,7 +15,7 @@ Webhook (Form Submission) → Normalize Fields → Request-ID (Hash, Crypto) →
 - **Data Table** (`rowNotExists`) checks a dedicated dedupe table for that key — if it's already there (e.g. a webhook retry from the sender), the item is dropped here and nothing downstream runs: no duplicate task, no duplicate email
 - **Basic LLM Chain** (Groq, `openai/gpt-oss-20b`) classifies the message into exactly one of four categories: Angebot (quote request), Terminanfrage (appointment request), Reklamation (complaint), Sonstiges (other)
 - **Set node** parses the model's raw answer and falls back to "Sonstiges" if the response doesn't match one of the four expected categories — a safety net against unexpected model output
-- **Set node** maps each category to a fixed target mailbox (placeholder addresses for the portfolio, e.g. `angebot@test.de`)
+- **Set node** maps each category to a fixed target mailbox (in testing: one test mailbox with a plus-alias per category, e.g. `testpostfach+angebot@example.com`)
 - **Gmail** sends the inquiry, including sender details, to the matched department mailbox
 - **Data Table** writes an audit log entry per classification (timestamp, workflow name, message, category, model, status) — documents every AI decision for traceability
 - **Data Table insert** saves the dedupe key only *after* the audit log write succeeds — if something fails earlier in the chain, the item is more likely to be safely reprocessed than silently lost
