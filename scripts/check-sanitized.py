@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FAKE_MAIL_DOMAINS = {"example.com", "beispielbetrieb.de", "test.de"}
+FAKE_MAIL_DOMAINS = {"example.com", "beispielbetrieb.de"}
 
 MAIL = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
 KEYS = re.compile(
