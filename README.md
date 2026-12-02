@@ -15,9 +15,7 @@ n8n workflow automations covering real business processes — plus reusable comp
 - **Problem:** Customer inquiries are sorted and forwarded by hand.
 - **Result:** An LLM sorts each inquiry into one of four categories and routes it to the right mailbox. A webhook retry never creates a second email. Classification is measured by an eval suite with 25 labeled cases.
 
-<!-- GIF placeholder: once assets/gifs/11-ai-inquiry-routing.gif exists, delete this line and the closing marker two lines below
 <img src="assets/gifs/11-ai-inquiry-routing.gif" alt="AI inquiry routing: inquiry arrives, gets classified, lands in the right mailbox" width="720">
--->
 
 ### 3. Heartbeat monitor → [15](15-compliance-heartbeat-monitor)
 - **Problem:** A workflow that silently stops running raises no error, so nobody notices.
