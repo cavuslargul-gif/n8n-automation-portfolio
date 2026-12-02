@@ -23,9 +23,7 @@ n8n workflow automations covering real business processes — plus reusable comp
 - **Problem:** A workflow that silently stops running raises no error, so nobody notices.
 - **Result:** A daily check alerts when the expected run is missing. Tested against both outcomes: run missing (alert sent) and run present (no alert).
 
-<!-- GIF placeholder: once assets/gifs/15-heartbeat-monitor.gif exists, delete this line and the closing marker two lines below
 <img src="assets/gifs/15-heartbeat-monitor.gif" alt="Heartbeat monitor: missing run detected, alert email sent" width="720">
--->
 
 How I judge production readiness, including the gaps: [PRODUCTION-CHECKLIST.md](PRODUCTION-CHECKLIST.md)
 
