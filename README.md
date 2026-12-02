@@ -1,6 +1,36 @@
 # n8n-Automation-Portfolio
 n8n workflow automations covering real business processes — plus reusable compliance and error-handling patterns that apply across all of them
 
+## Start here (2-minute tour)
+
+16 workflows, 8 of them tested against bad input (03, 05, 10, 11, 13, 14, 15, 16), all run on mock data. If you only have two minutes, look at these three:
+
+### 1. Lead intake with consent check and tamper-evident audit log → [16](16-crafts-lead-intake-audit-log)
+- **Problem:** A trade business has to prove under GDPR what it stored about a lead, and that nothing was changed afterwards.
+- **Result:** No consent, no storage. Every stored lead is pseudonymized (HMAC) and hash-chained in Postgres, so any later edit shows up. An automated test script runs 17 checks (17 pass).
+
+<!-- GIF placeholder: once assets/gifs/16-lead-intake.gif exists, delete this line and the closing marker two lines below
+<img src="assets/gifs/16-lead-intake.gif" alt="Lead intake: request without consent rejected, request with consent stored" width="720">
+-->
+
+### 2. AI customer inquiry routing → [11](11-retail-ai-customer-inquiry-routing)
+- **Problem:** Customer inquiries are sorted and forwarded by hand.
+- **Result:** An LLM sorts each inquiry into one of four categories and routes it to the right mailbox. A webhook retry never creates a second email. Classification is measured by an eval suite with 25 labeled cases.
+
+<!-- GIF placeholder: once assets/gifs/11-ai-inquiry-routing.gif exists, delete this line and the closing marker two lines below
+<img src="assets/gifs/11-ai-inquiry-routing.gif" alt="AI inquiry routing: inquiry arrives, gets classified, lands in the right mailbox" width="720">
+-->
+
+### 3. Heartbeat monitor → [15](15-compliance-heartbeat-monitor)
+- **Problem:** A workflow that silently stops running raises no error, so nobody notices.
+- **Result:** A daily check alerts when the expected run is missing. Tested against both outcomes: run missing (alert sent) and run present (no alert).
+
+<!-- GIF placeholder: once assets/gifs/15-heartbeat-monitor.gif exists, delete this line and the closing marker two lines below
+<img src="assets/gifs/15-heartbeat-monitor.gif" alt="Heartbeat monitor: missing run detected, alert email sent" width="720">
+-->
+
+How I judge production readiness, including the gaps: [PRODUCTION-CHECKLIST.md](PRODUCTION-CHECKLIST.md)
+
 ## About me
 I'm a career changer with a background spanning public administration, 
 employment services, retail, education (M.Ed.) and hospitality. 
