@@ -9,9 +9,7 @@ n8n workflow automations covering real business processes — plus reusable comp
 - **Problem:** A trade business has to prove under GDPR what it stored about a lead, and that nothing was changed afterwards.
 - **Result:** No consent, no storage. Every stored lead is pseudonymized (HMAC) and hash-chained in Postgres, so any later edit shows up. An automated test script runs 17 checks (17 pass).
 
-<!-- GIF placeholder: once assets/gifs/16-lead-intake.gif exists, delete this line and the closing marker two lines below
 <img src="assets/gifs/16-lead-intake.gif" alt="Lead intake: request without consent rejected, request with consent stored" width="720">
--->
 
 ### 2. AI customer inquiry routing → [11](11-retail-ai-customer-inquiry-routing)
 - **Problem:** Customer inquiries are sorted and forwarded by hand.
