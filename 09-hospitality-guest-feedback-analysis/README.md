@@ -32,8 +32,15 @@ Guest Feedback Form → Sentiment Analysis (Basic LLM Chain, Groq) → Routing (
 
 **Known limitation:** The production workflow (09) itself runs without an error 
 branch — malformed model output would fail at the JSON.parse in the Switch node. 
-In a real deployment this would be the first hardening step (continue-on-error + 
-fallback notification, as implemented in the eval suite 09b).
+In a real deployment this would be the first hardening step (an error branch with a 
+fallback notification, or the central error handler from workflow 13).
+
+**Error handling in the eval suite (09b):** the classification node retries a failed 
+call up to 3 times with a 3-second wait. After the third failure the run stops on 
+purpose. This is a cost guard: if the test design or the data contains an error, a 
+customer without a token cap or flat-rate plan should not pay for an unlimited number 
+of failing calls. The run continues only after the cause has been fixed and the run 
+has been released again.
    
 ## Nodes & Tools
 
