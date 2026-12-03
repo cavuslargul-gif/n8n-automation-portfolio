@@ -65,9 +65,10 @@ Workflows that don't belong to one specific domain — they sit underneath or al
 | 16 | Compliance & Data Protection | Lead Intake with Consent Check and Tamper-Evident Audit Log (Postgres hash chain, HMAC pseudonymization, automated test script) | n8n Webhook (Header Auth), Code, IF Node, Crypto, Postgres |
 
 **Note on error handling:** Workflows 13 and 14 cover error handling in depth — a central audit-log 
-handler (13) and an alternative Main/Sub extraction pattern (14). Workflows 05, 07 and the 09 eval 
-suite (09b) additionally implement inline continue-on-error handling with dedicated notification 
-emails for that specific use case.
+handler (13) and an alternative Main/Sub extraction pattern (14). Workflows 05 and 07 additionally 
+implement inline continue-on-error handling with dedicated notification emails for that specific 
+use case. The 09 eval suite (09b) deliberately does the opposite: after 3 failed retries it stops, 
+so a faulty test design or data set cannot run up unlimited token costs.
 
 ## Methodology: Worksheets & Checklists
 
