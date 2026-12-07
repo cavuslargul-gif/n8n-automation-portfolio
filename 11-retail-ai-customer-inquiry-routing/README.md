@@ -63,10 +63,20 @@ The four-category classification step is covered by a separate evaluation workfl
 
 **Test set design:** 25 German craft-business inquiries across all four categories, deliberately including five hard cases — a price renegotiation phrased as a complaint but still a quote request, a missed appointment framed as a request for a new one rather than a complaint, a very short message, an emoji-only message, and a billing complaint that mentions price but isn't a quote request.
 
-**Results (v1 baseline):**
-- 25/25 correct = **100%**, measured with `openai/gpt-oss-20b` via Groq
-- All five deliberately hard cases were classified correctly
+**Results (v1):**
+- First run: 25/25 correct = **100%**, measured with `openai/gpt-oss-20b` via Groq, including all five deliberately hard cases.
+- Repeated runs on the same test set did not hold that result. The latest run: **23/25 = 92%**. Both misses are hard cases, and both went to *Reklamation* (complaint):
 
-**Honest read of a 100% result:** Eval suite 09b's baseline was 92%, with documented misclassifications. This one has none — worth being skeptical of rather than just reporting. The likely explanation is that four-category topic routing is an easier task for this model than three-class sentiment with irony detection, not that the test set is adversarial enough yet.
+| ID | Inquiry (German original) | Expected | Model |
+|---|---|---|---|
+| 21 | „Das Angebot, das wir letzte Woche bekommen haben, war leider zu teuer - können Sie da nochmal ran?“ | Angebot | Reklamation |
+| 22 | „Der Handwerker kam nicht zum vereinbarten Termin, bitte neuen Termin ausmachen.“ | Terminanfrage | Reklamation |
 
-**Next iteration (v2, planned):** test cases with genuinely overlapping categories (e.g. a message that is simultaneously a complaint and a request for a new appointment) to find where the classifier actually breaks, rather than confirming it doesn't break on cases it was always likely to get right.
+**What the misses show:** Both messages carry a complaint and a request at the same time. The model follows the negative wording ("leider zu teuer", "kam nicht") and picks complaint. The labels themselves are debatable: case 22 could reasonably be read as a complaint. What is missing is a business rule for which category wins when an inquiry mixes a complaint with a request. That rule has to come from the business, not from the model.
+
+**Why one run isn't enough:** The first run scored 100%, later runs didn't. In the exported workflows, the Groq node in both 11 and 11b has no explicit temperature (`options: {}`), so it runs at the default. That is the same setting that caused run-to-run differences in eval suite 09b until it was fixed with `temperature: 0`. It is a likely contributor here too, not yet confirmed.
+
+**Next iteration (v2, planned):**
+- Set `temperature: 0` in the production workflow and in the eval suite, then run the full suite repeatedly and report every run, not just one.
+- Define the precedence rule for mixed inquiries, write it into the system prompt, and rerun.
+- Add test cases with genuinely overlapping categories to find where the classifier actually breaks.

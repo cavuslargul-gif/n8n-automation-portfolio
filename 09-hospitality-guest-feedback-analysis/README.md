@@ -102,8 +102,9 @@ case — 29 cases total.
 
 **v2 results:** 29/29 correct = **100%**, measured with `openai/gpt-oss-20b`
 via Groq, including the previously-failing mixed-sentiment case (id 25)
-and all 4 new sarcasm/control cases. As with eval suite 11b, a 100% result
-is treated with more suspicion than celebration — it says the test set
+and all 4 new sarcasm/control cases. A 100% result is treated with more
+suspicion than celebration (eval suite 11b also started at 100% and fell to
+92% on repeated runs) — it says the test set
 isn't hard enough yet to find where this prompt breaks, not that it's
 bulletproof.
 
