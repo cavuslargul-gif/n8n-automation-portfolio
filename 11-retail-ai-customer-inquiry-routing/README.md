@@ -8,6 +8,8 @@ Webhook (Form Submission) → Normalize Fields → Request-ID (Hash, Crypto) →
 
 <img width="791" height="633" alt="image" src="https://github.com/user-attachments/assets/b3f2e87f-5a0b-48f8-8976-ba1b6af1872a" />
 
+*Screenshot: v1. The node layout is unchanged; model and sticky note text have since been updated.*
+
 ## How it was built
 - **Webhook** receives POST requests simulating the website contact form (name, email, message, source) — designed to later also accept real inbound email as an additional trigger
 - **Set node** normalizes incoming fields to a consistent shape: name, email, nachricht (message), quelle (source)
@@ -62,6 +64,8 @@ The four-category classification step is covered by a separate evaluation workfl
 **Setup:** Manual Trigger → n8n Data Table (labeled test cases) → Basic LLM Chain (same system prompt and model as the production workflow, temperature 0, batches of 5 with a 45 s pause to stay within Groq's free-tier limit of 8,000 tokens per minute) → automated comparison against the expected category → results written back to the data table (model answer, correct yes/no, status). The keyword-based urgency flag is computed in the same run.
 
 <img width="718" height="628" alt="image" src="https://github.com/user-attachments/assets/c618ba4e-e473-4d9e-8df6-bb0249b9c822" />
+
+*Screenshot: v1. The node layout is unchanged; model, test set and sticky note text have since been updated (results below).*
 
 **Test data** ([`11b-testcases.json`](11b-testcases.json), all mock data):
 
