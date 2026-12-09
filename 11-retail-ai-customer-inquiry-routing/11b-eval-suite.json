@@ -17,9 +17,15 @@
       "position": [240, 0],
       "parameters": {
         "operation": "get",
-        "dataTableId": { "__rl": true, "mode": "id", "value": "your-eval-cases-datatable-id" },
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "your-eval-cases-datatable-id"
+        },
         "matchType": "anyCondition",
-        "filters": { "conditions": [] },
+        "filters": {
+          "conditions": []
+        },
         "returnAll": true
       }
     },
@@ -34,10 +40,15 @@
         "text": "={{ $json.nachricht }}",
         "messages": {
           "messageValues": [
-            { "message": "Du kategorisierst eingehende Kundenanfragen fuer einen Handwerksbetrieb. Antworte ausschliesslich mit genau einem der folgenden Woerter, ohne Anfuehrungszeichen, ohne weiteren Text: Angebot, Terminanfrage, Reklamation, Sonstiges." }
+            {
+              "message": "Du kategorisierst eingehende Kundenanfragen fuer einen Handwerksbetrieb. Antworte ausschliesslich mit genau einem der folgenden Woerter, ohne Anfuehrungszeichen, ohne weiteren Text: Angebot, Terminanfrage, Reklamation, Sonstiges, Unklar.\n\nRegel fuer Anfragen, die Unzufriedenheit und eine Bitte zugleich enthalten: Entscheidend ist, was der Betrieb als Naechstes tun soll, nicht der Ton. Pruefe in dieser Reihenfolge:\n1. Soll der Betrieb einen Mangel an bereits ausgefuehrter Arbeit oder an einer Rechnung beheben, nachbessern oder erstatten: Reklamation, auch wenn dafuer ein Termin noetig ist.\n2. Bittet die Person um ein neues oder geaendertes Angebot: Angebot, auch wenn sie den Preis kritisiert.\n3. Bittet die Person um einen neuen oder verschobenen Termin: Terminanfrage, auch wenn ein Termin ausgefallen ist.\n4. Unzufriedenheit ohne eine dieser Bitten: Reklamation.\n\nUnklar ist die seltene Ausnahme: Antworte nur dann mit Unklar, wenn die Anfrage zwei Kategorien gleich stark betrifft und die Regel oben keine eindeutige Antwort gibt. Ist erkennbar, worum es hauptsaechlich geht, waehle diese Kategorie, auch wenn Nebenthemen vorkommen."
+            }
           ]
         },
-        "batching": {}
+        "batching": {
+          "batchSize": 5,
+          "delayBetweenBatches": 45000
+        }
       }
     },
     {
@@ -46,9 +57,17 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [464, 176],
-      "parameters": { "model": "openai/gpt-oss-20b", "options": {} },
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "temperature": 0
+        }
+      },
       "credentials": {
-        "groqApi": { "id": "your-groq-credential-id", "name": "Groq account" }
+        "groqApi": {
+          "id": "your-groq-credential-id",
+          "name": "Groq account"
+        }
       }
     },
     {
@@ -61,9 +80,30 @@
         "mode": "manual",
         "assignments": {
           "assignments": [
-            { "id": "e1", "name": "id", "type": "number", "value": "={{ $('Testfälle laden').item.json.id }}" },
-            { "id": "e2", "name": "modell_antwort", "type": "string", "value": "={{ $json.text.trim() }}" },
-            { "id": "e3", "name": "korrekt", "type": "boolean", "value": "={{ $json.text.trim() === $('Testfälle laden').item.json.erwartete_kategorie }}" }
+            {
+              "id": "e1",
+              "name": "id",
+              "type": "number",
+              "value": "={{ $('Testfälle laden').item.json.id }}"
+            },
+            {
+              "id": "e2",
+              "name": "modell_antwort",
+              "type": "string",
+              "value": "={{ $json.text.trim() }}"
+            },
+            {
+              "id": "e3",
+              "name": "korrekt",
+              "type": "boolean",
+              "value": "={{ $json.text.trim() === $('Testfälle laden').item.json.erwartete_kategorie }}"
+            },
+            {
+              "id": "e4",
+              "name": "dringend",
+              "type": "boolean",
+              "value": "={{ /(wasserschaden|rohrbruch|überschwemm|überflut|wasser\\s+(kommt|läuft|tropft|steht)|(kommt|läuft|tropft|steht)\\s+(das\\s+)?wasser|durch die decke|gasgeruch|riecht nach gas|gasleck|stromausfall|kein(en)?\\s+strom|unter wasser|strom ist weg|heizung\\s+(ist\\s+)?(komplett\\s+|schon wieder\\s+|wieder\\s+)?(ausgefallen|kaputt|aus\\b)|keine heizung|kein warmes wasser|notfall|notdienst|dringend|so schnell wie möglich)/i.test($('Testfälle laden').item.json.nachricht ?? '') }}"
+            }
           ]
         },
         "options": {}
@@ -77,9 +117,20 @@
       "position": [912, 0],
       "parameters": {
         "operation": "update",
-        "dataTableId": { "__rl": true, "mode": "id", "value": "your-eval-cases-datatable-id" },
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "your-eval-cases-datatable-id"
+        },
         "matchType": "allConditions",
-        "filters": { "conditions": [{ "keyName": "id", "keyValue": "={{ $json.id }}" }] },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $json.id }}"
+            }
+          ]
+        },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
@@ -97,7 +148,7 @@
       "typeVersion": 1,
       "position": [-80, -400],
       "parameters": {
-        "content": "## Use-Case & Nodes\n\n**Use Case:** Misst, wie gut die Vier-Kategorien-Klassifizierung aus Workflow 11 tatsächlich funktioniert, statt es anzunehmen. Analog zu Eval Suite 09b: gelabelte Testfälle werden mit demselben Prompt/Modell wie in Produktion klassifiziert, das Ergebnis automatisch mit der erwarteten Kategorie verglichen und zurückgeschrieben.\n\n**1. Manueller Start:** Kein Schedule — bewusst manuell ausgelöst\n**2. Testfälle laden (Data Table):** 25 gelabelte Nachrichten über alle vier Kategorien, inkl. bewusst schwieriger Fälle (mehrdeutige Formulierungen, sehr kurze Nachricht, Emoji-only)\n**3. Kategorisieren + Groq Chat Model:** Identischer Prompt und identisches Modell wie Workflow 11 (openai/gpt-oss-20b)\n**4. Ergebnis auswerten (Set):** Vergleicht Modell-Antwort mit erwarteter Kategorie\n**5. Ergebnis speichern (Data Table):** Schreibt modell_antwort, korrekt und status pro Testfall zurück\n\n**Baseline-Ergebnis (v1):** 25/25 korrekt = 100%, gemessen mit openai/gpt-oss-20b über Groq. Auch alle fünf bewusst schwierigen Fälle (Preisnachverhandlung als Angebot, verpasster Termin als neue Terminanfrage statt Reklamation, sehr kurze Nachricht, Emoji-only, Rechnungsreklamation trotz Preisbezug) wurden korrekt eingeordnet.\n\n**Einordnung:** Im Unterschied zu Eval Suite 09b (92%, mit dokumentierten Fehlklassifikationen) gab es hier keine Fehler. Das kann bedeuten, dass die Vier-Kategorien-Aufgabe für dieses Modell einfacher ist als 3-Klassen-Sentiment mit Ironie-Erkennung — oder dass das Testset noch nicht hart genug ist. Geplante nächste Iteration: Testfälle mit noch stärker überlappenden Kategorien (z.B. eine Anfrage, die gleichzeitig Reklamation und neue Terminanfrage ist).",
+        "content": "# Use-Case & Nodes\n\n\n## **Use Case:**\nMisst, wie gut die Vier-Kategorien-Klassifizierung aus Workflow 11 tatsächlich funktioniert, statt es anzunehmen. Analog zu Eval Suite 09b: gelabelte Testfälle werden mit demselben Prompt/Modell wie in Produktion klassifiziert, das Ergebnis automatisch mit der erwarteten Kategorie verglichen und zurückgeschrieben.\n\n\n## **Workflow**\n**1. Manueller Start:** Kein Schedule — bewusst manuell ausgelöst\n**2. Testfälle laden (Data Table):** 59 gelabelte Nachrichten. 1–29 selbst geschrieben (inkl. bewusst schwieriger Fälle), 30–59 von KI-Subagenten ohne Kenntnis von Prompt und Testset (unstrukturierte, realistische Mails, inkl. Notfälle)\n**3. Kategorisieren + Groq Chat Model:** Identischer Prompt und identisches Modell wie Workflow 11 (openai/gpt-oss-120b, Temperatur 0), in Gruppen zu 5 mit 45 s Pause wegen des Groq-Limits (8.000 Tokens pro Minute)\n**4. Ergebnis auswerten (Set):** Vergleicht Modell-Antwort mit erwarteter Kategorie und setzt dringend über dieselbe Stichwortliste wie Workflow 11\n**5. Ergebnis speichern (Data Table):** Schreibt modell_antwort, korrekt und status pro Testfall zurück\n\n\n## **Baseline-Ergebnis (v1):**\n25/25 korrekt = 100%, gemessen mit openai/gpt-oss-20b über Groq. Auch alle fünf bewusst schwierigen Fälle (Preisnachverhandlung als Angebot, verpasster Termin als neue Terminanfrage statt Reklamation, sehr kurze Nachricht, Emoji-only, Rechnungsreklamation trotz Preisbezug) wurden korrekt eingeordnet.\n\n\n## **Verlauf:**\n**v1:** erster Lauf 25/25, Wiederholungen 23/25 (Fälle 21 und 22: Beschwerde plus Anliegen → Reklamation).\n**v2:** Temperatur 0 + Vorrangregel: 29/29 in drei Läufen; unabhängige Mails 30–44: 13/15.\n**v3 (20b):** Unklar als Ausnahme, Notfall-Stichwörter. Unbekannte Mails 45–59: 13/15 und 12/15 in zwei Läufen (Temperatur 0 ist nicht voll deterministisch); Notfälle 5/5 markiert.\n**v3.1:** Unklar mit konkreten Bedingungen, nach vorab festgelegten Kriterien verworfen.\n**v3 mit gpt-oss-120b (ein Lauf):** 57/59, unbekannte Mails 15/15. Offen: Fall 42 (Beschwerde eines Nicht-Kunden, Regelfrage) und 👍 → Unklar (landet im Sonstiges-Postfach).\nDetails: GitHub, README Eval Suite (11b).",
         "height": 480,
         "width": 1000,
         "color": 4
@@ -106,11 +157,61 @@
   ],
   "pinData": {},
   "connections": {
-    "Manueller Start": { "main": [[{ "node": "Testfälle laden", "type": "main", "index": 0 }]] },
-    "Testfälle laden": { "main": [[{ "node": "Kategorisieren", "type": "main", "index": 0 }]] },
-    "Kategorisieren": { "main": [[{ "node": "Ergebnis auswerten", "type": "main", "index": 0 }]] },
-    "Groq Chat Model": { "ai_languageModel": [[{ "node": "Kategorisieren", "type": "ai_languageModel", "index": 0 }]] },
-    "Ergebnis auswerten": { "main": [[{ "node": "Ergebnis speichern", "type": "main", "index": 0 }]] }
+    "Manueller Start": {
+      "main": [
+        [
+          {
+            "node": "Testfälle laden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Testfälle laden": {
+      "main": [
+        [
+          {
+            "node": "Kategorisieren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kategorisieren": {
+      "main": [
+        [
+          {
+            "node": "Ergebnis auswerten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Kategorisieren",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ergebnis auswerten": {
+      "main": [
+        [
+          {
+            "node": "Ergebnis speichern",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
   "active": false,
   "settings": {

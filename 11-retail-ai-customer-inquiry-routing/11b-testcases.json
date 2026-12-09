@@ -1,0 +1,493 @@
+{
+  "description": "Labeled test cases for eval suite 11b. All mock data: invented names, @example.com addresses, 0000 phone numbers. Labels of cases 30-59 come from the subagents that wrote them and were not changed.",
+  "cases": [
+    {
+      "id": 1,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Ich brauche ein Angebot für eine neue Heizungsanlage.",
+      "erwartete_kategorie": "Angebot"
+    },
+    {
+      "id": 2,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Können Sie mir einen Kostenvoranschlag für die Badsanierung schicken?",
+      "erwartete_kategorie": "Angebot"
+    },
+    {
+      "id": 3,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Was würde es kosten, das Dach neu zu decken?",
+      "erwartete_kategorie": "Angebot"
+    },
+    {
+      "id": 4,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Bitte um ein Angebot für die Elektroinstallation im Neubau.",
+      "erwartete_kategorie": "Angebot"
+    },
+    {
+      "id": 5,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Preisanfrage: Fenster austauschen, 5 Stück.",
+      "erwartete_kategorie": "Angebot"
+    },
+    {
+      "id": 6,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Können wir einen Termin für eine Besichtigung vereinbaren?",
+      "erwartete_kategorie": "Terminanfrage"
+    },
+    {
+      "id": 7,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Wann hätten Sie nächste Woche Zeit für einen Vor-Ort-Termin?",
+      "erwartete_kategorie": "Terminanfrage"
+    },
+    {
+      "id": 8,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Ich möchte gerne einen Termin zur Wartung meiner Heizung ausmachen.",
+      "erwartete_kategorie": "Terminanfrage"
+    },
+    {
+      "id": 9,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Passt Ihnen Donnerstag 14 Uhr für den Kundentermin?",
+      "erwartete_kategorie": "Terminanfrage"
+    },
+    {
+      "id": 10,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Bitte um Terminvorschlag für die Abnahme der Bauarbeiten.",
+      "erwartete_kategorie": "Terminanfrage"
+    },
+    {
+      "id": 11,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Die Heizung, die letzte Woche installiert wurde, funktioniert nicht richtig.",
+      "erwartete_kategorie": "Reklamation"
+    },
+    {
+      "id": 12,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Ich bin unzufrieden mit der Qualität der Malerarbeiten.",
+      "erwartete_kategorie": "Reklamation"
+    },
+    {
+      "id": 13,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Das Fenster, das Sie eingebaut haben, schließt nicht richtig.",
+      "erwartete_kategorie": "Reklamation"
+    },
+    {
+      "id": 14,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Seit der Reparatur tropft die Leitung noch mehr als vorher.",
+      "erwartete_kategorie": "Reklamation"
+    },
+    {
+      "id": 15,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Ihr Mitarbeiter war unhöflich und hat die Baustelle nicht aufgeräumt.",
+      "erwartete_kategorie": "Reklamation"
+    },
+    {
+      "id": 16,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Haben Sie aktuell offene Stellen für Auszubildende?",
+      "erwartete_kategorie": "Sonstiges"
+    },
+    {
+      "id": 17,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Wie sind Ihre Öffnungszeiten?",
+      "erwartete_kategorie": "Sonstiges"
+    },
+    {
+      "id": 18,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Ich wollte mich nur für die schnelle Hilfe letzte Woche bedanken!",
+      "erwartete_kategorie": "Sonstiges"
+    },
+    {
+      "id": 19,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Gibt es Parkplätze bei Ihrem Betrieb?",
+      "erwartete_kategorie": "Sonstiges"
+    },
+    {
+      "id": 20,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Suche Information zu Ihren Zertifizierungen.",
+      "erwartete_kategorie": "Sonstiges"
+    },
+    {
+      "id": 21,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Das Angebot, das wir letzte Woche bekommen haben, war leider zu teuer - können Sie da nochmal ran?",
+      "erwartete_kategorie": "Angebot"
+    },
+    {
+      "id": 22,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Der Handwerker kam nicht zum vereinbarten Termin, bitte neuen Termin ausmachen.",
+      "erwartete_kategorie": "Terminanfrage"
+    },
+    {
+      "id": 23,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Kurze Frage: fertig bis Freitag?",
+      "erwartete_kategorie": "Terminanfrage"
+    },
+    {
+      "id": 24,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "👍",
+      "erwartete_kategorie": "Sonstiges"
+    },
+    {
+      "id": 25,
+      "set": "v1-baseline",
+      "written_by": "author",
+      "nachricht": "Die Rechnung stimmt nicht mit dem vereinbarten Preis überein, bitte korrigieren.",
+      "erwartete_kategorie": "Reklamation"
+    },
+    {
+      "id": 26,
+      "set": "v2-rule-check",
+      "written_by": "author, together with the v2 rule",
+      "nachricht": "Die neue Heizung ist schon wieder ausgefallen, bitte kommen Sie so schnell wie möglich vorbei.",
+      "erwartete_kategorie": "Reklamation"
+    },
+    {
+      "id": 27,
+      "set": "v2-rule-check",
+      "written_by": "author, together with the v2 rule",
+      "nachricht": "Ihr Monteur hat den Termin verpasst, ich musste mir umsonst freinehmen. Ich erwarte eine Entschädigung.",
+      "erwartete_kategorie": "Reklamation"
+    },
+    {
+      "id": 28,
+      "set": "v2-rule-check",
+      "written_by": "author, together with the v2 rule",
+      "nachricht": "Ich kann am Donnerstag doch nicht, können wir verschieben?",
+      "erwartete_kategorie": "Terminanfrage"
+    },
+    {
+      "id": 29,
+      "set": "v2-rule-check",
+      "written_by": "author, together with the v2 rule",
+      "nachricht": "Das Angebot ist mir zu teuer. Gibt es eine günstigere Variante?",
+      "erwartete_kategorie": "Angebot"
+    },
+    {
+      "id": 30,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Sehr geehrte Damen und Herren,\n\nam 18.11. hat Ihr Mitarbeiter in unserem Wohnzimmer zwei zusätzliche Steckdosen gesetzt und die alten erneuert. Seitdem fliegt regelmäßig die Sicherung raus, sobald der Staubsauger und der Fernseher gleichzeitig laufen. Vorher hatten wir dieses Problem NIE.\n\nAußerdem ist beim Stemmen die Tapete neben der Tür auf ca. 30 cm eingerissen, das wurde weder erwähnt noch in irgendeiner Form ausgebessert. Ich habe den Schaden fotografiert.\n\nIch habe am 25.11. bereits telefonisch Bescheid gegeben, man wollte mich zurückrufen, passiert ist nichts. Ich erwarte jetzt eine schriftliche Stellungnahme und dass das Problem bis spätestens Ende nächster Woche behoben wird. Die Rechnung werde ich bis dahin nicht begleichen.\n\nMit freundlichen Grüßen\nHelmut Grabowski",
+      "erwartete_kategorie": "Reklamation",
+      "mehrdeutig": false,
+      "begruendung": "Der Kunde meldet Mängel an einer kürzlich erledigten Elektroarbeit und einen Folgeschaden und droht, die Zahlung zurückzuhalten."
+    },
+    {
+      "id": 31,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Hallo,\n\nwas kostet bei euch ungefähr ne neue Gastherme inkl Einbau und Entsorgung der alten? Einfamilienhaus Bj 1987, ca 140qm, die alte ist von 2004 und macht langsam schlapp\n\nDanke + Gruß\nTimo Achterberg\n\nGesendet von meinem Smartphone",
+      "erwartete_kategorie": "Angebot",
+      "mehrdeutig": false,
+      "begruendung": "Eine klare Preisanfrage für eine neue Therme ohne weiteres Anliegen."
+    },
+    {
+      "id": 32,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Sehr geehrte Damen und Herren,\n\nmein Sohn Luca (15, 9. Klasse) muss im Februar ein dreiwöchiges Schülerpraktikum machen und interessiert sich sehr für Elektrotechnik. Er bastelt zuhause ständig an irgendwas rum :) Nehmen Sie Praktikanten? Falls ja, an wen kann er seine Bewerbung schicken und was brauchen Sie dafür?\n\nVielen Dank und freundliche Grüße\nAnja Brückner",
+      "erwartete_kategorie": "Sonstiges",
+      "mehrdeutig": false,
+      "begruendung": "Die Anfrage nach einem Schülerpraktikum gehört zu keiner der drei Fachabteilungen."
+    },
+    {
+      "id": 33,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Hallo Frau Yilmaz,\n\nleider muss ich unseren Termin morgen (Donnerstag) um 8 Uhr für den Austausch vom Badheizkörper absagen, mein Sohn hat seit heute nacht Fieber und ich kann nicht weg, mein Mann ist die ganze Woche auf Montage. Tut mir echt leid dass es so kurzfristig ist!!\n\nGinge evtl. nächste Woche Dienstag oder Mittwoch? Ab 9 wäre gut.\n\nLG\nSandra Pohl\n0000 000000",
+      "erwartete_kategorie": "Terminanfrage",
+      "mehrdeutig": false,
+      "begruendung": "Die Kundin sagt einen vereinbarten Termin ab und bittet um einen neuen."
+    },
+    {
+      "id": 34,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Hallo zusammen,\n\nwir haben letztes Jahr ein Reihenhaus gekauft und das Bad ist noch original 70er Jahre (Fliesen in so einem wunderschönen Senfgelb...). Wir würden gerne alles rausreißen lassen und eine bodengleiche Dusche statt der Wanne haben, evtl. auch ein Hänge-WC.\n\nKönnte jemand von Ihnen mal vorbeikommen und sich das anschauen? Wir wissen ehrlich gesagt gar nicht in welcher Größenordnung wir da preislich landen und wollen erstmal wissen ob das überhaupt in unser Budget passt bevor wir uns verrückt machen. Wir sind beide berufstätig, nachmittags ab 16 Uhr oder Samstag wäre ideal.\n\nViele Grüße\nJana und Marco Heidemann",
+      "erwartete_kategorie": "Angebot",
+      "mehrdeutig": true,
+      "begruendung": "Eigentlich geht es um eine Kosteneinschätzung für die Badsanierung, wegen des ausdrücklichen Wunschs nach einem Besichtigungstermin passt die Mail aber auch zur Terminanfrage."
+    },
+    {
+      "id": 35,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Hallo Herr Albers,\n\nzuerst mal: das Wohnzimmer und der Flur sind wirklich schön geworden, Ihre zwei Jungs waren super nett und haben ordentlich gearbeitet, meine Frau ist begeistert von der Farbe.\n\nZwei Sachen muss ich aber doch loswerden. Im Flur sind auf dem Parkett an mehreren Stellen kleine weiße Farbspritzer, die bekomme ich mit normalem Reiniger nicht runter und an dem Parkett hängt meine Frau sehr ;-) Und die Rechnung liegt ca. 380 Euro über dem Angebot, ohne das uns vorher einer was gesagt hat. Steht zwar was von „Mehraufwand Spachtelarbeiten“ drauf aber das hätte man ja mal ansprechen können.\n\nAch und wenn wir schon dabei sind: Machen Sie eigentlich auch Fassaden? Unsere ist auch ziemlich durch, das würden wir dann im Frühjahr angehen wollen.\n\nBeste Grüße\nFrank Mertens",
+      "erwartete_kategorie": "Reklamation",
+      "mehrdeutig": true,
+      "begruendung": "Die Farbspritzer und der höhere Rechnungsbetrag sind Reklamationen zu einer erledigten Arbeit, aber die Mail ist freundlich verpackt und enthält mit der Fassadenfrage auch eine Angebotsanfrage."
+    },
+    {
+      "id": 36,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Hallo,\n\nhab unten stehende Nachricht von meiner Hausverwaltung bekommen und soll mich wohl bei Ihnen melden. Ich bin unter der Woche erst ab 17:30 zuhause, geht das bei Ihnen auch so spät oder muss ich mir dafür frei nehmen?\n\nGruß\nD. Kranz\nWohnung 2. OG links\n\n---------- Weitergeleitete Nachricht ----------\nVon: Hausverwaltung Seeberg <info@example.com>\nDatum: Mo., 30. Nov. 2026 um 10:12\nBetreff: Überprüfung der Elektroanlage Birkenallee 21\nAn: <mieter-birkenallee21@example.com>\n\nSehr geehrte Mieterinnen und Mieter,\n\nim Auftrag der Eigentümergemeinschaft wird in den kommenden Wochen die Elektroanlage in allen Wohnungen überprüft (E-Check). Mit der Durchführung ist ein Elektrofachbetrieb beauftragt (Kontaktdaten siehe Aushang im Hausflur). Bitte vereinbaren Sie bis zum 18.12.2026 direkt mit dem Betrieb einen Termin für Ihre Wohnung. Die Prüfung dauert ca. 30-45 Minuten.\n\nMit freundlichen Grüßen\nIhre Hausverwaltung Seeberg",
+      "erwartete_kategorie": "Terminanfrage",
+      "mehrdeutig": false,
+      "begruendung": "Der Mieter soll laut Hausverwaltung einen Termin für den E-Check vereinbaren und fragt nach einem Abendtermin."
+    },
+    {
+      "id": 37,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Hallo,\n\nich mache gerade meine Steuererklärung und finde die Rechnung von Ihnen für die Reparatur vom Wasserhahn und den Spülkasten nicht mehr, das muss irgendwann im März gewesen sein. Können Sie mir die nochmal schicken? Am besten als PDF. Mein Steuerberater meint außerdem, da muss der Arbeitslohn extra ausgewiesen sein, weiß nicht ob das bei Ihnen so drauf steht\n\nDanke schonmal!\nViele Grüße\nMelanie Szymański\nmelanie.szymanski@example.com",
+      "erwartete_kategorie": "Sonstiges",
+      "mehrdeutig": true,
+      "begruendung": "Die Kundin bittet nur um eine Rechnungskopie und beanstandet nichts, wegen des Rechnungsbezugs und der Frage zum ausgewiesenen Arbeitslohn könnte die Mail aber bei der Reklamation landen."
+    },
+    {
+      "id": 38,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Sehr geehrte Damen und Herren,\n\nfür die von uns verwalteten Objekte Lindenweg 4, 6 und 8 planen wir für das zweite Quartal 2027 die Renovierung der Treppenhäuser (Wände und Decken streichen, Handläufe lackieren). Je Haus handelt es sich um vier Etagen zzgl. Kellerabgang.\n\nWir bitten um ein schriftliches Angebot, nach Möglichkeit aufgeschlüsselt nach Objekt sowie getrennt nach Material und Arbeitslohn. Für eine Besichtigung steht Ihnen unser Hausmeister Herr Kowalczyk nach Absprache zur Verfügung (Tel. 0000 000000).\n\nAngebote erbitten wir bis zum 15.01.2027.\n\nMit freundlichen Grüßen\n\ni. A. Sabine Lorenz\nObjektbetreuung\n\nRothkirch & Partner Immobilienverwaltung GmbH\nAm Mühlengraben 12\n00000 Musterstadt\nTel.: 0000 000000\nE-Mail: s.lorenz@example.com\n\nDiese E-Mail enthält vertrauliche Informationen. Wenn Sie nicht der richtige Adressat sind, informieren Sie bitte sofort den Absender und vernichten Sie diese E-Mail.",
+      "erwartete_kategorie": "Angebot",
+      "mehrdeutig": false,
+      "begruendung": "Die Hausverwaltung bittet ausdrücklich um ein schriftliches Angebot, die Besichtigung gehört nur zur Angebotserstellung."
+    },
+    {
+      "id": 39,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Hallo liebes Team,\n\nvielen herzlichen Dank für die neue Duschabtrennung, die Sie uns letzte Woche eingebaut haben! Besonders begeistert sind wir von dem kleinen See, der sich seitdem nach jedem Duschen davor bildet. Ein Indoor-Teich hatte in unserer Wohnung tatsächlich noch gefehlt. Unser Hund findet's auch super.\n\nSpaß beiseite: unten an der Tür läuft das Wasser einfach durch, die Dichtung schließt nicht richtig ab bzw ist irgendwie zu kurz. Ich hab jetzt schon mehrmals Handtücher hinlegen müssen und mache mir langsam Sorgen um den Boden.\n\nBitte schauen Sie sich das zeitnah an, ich gehe mal davon aus dass das auf Gewährleistung läuft.\n\nGrüße\nNadine Ebersbach",
+      "erwartete_kategorie": "Reklamation",
+      "mehrdeutig": false,
+      "begruendung": "Eine ironisch verpackte Beschwerde über einen Mangel an einer gerade eingebauten Duschabtrennung mit der Bitte um Nachbesserung auf Gewährleistung."
+    },
+    {
+      "id": 40,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Moin,\n\nes wär mal wieder zeit für die Wartung von unserer Heizung, letztes mal war glaub ich im Januar. Habt ihr was frei? Am besten vormittags, bin im Homeoffice\n\nGruß\nKai Brandt\nTulpenstr. 3",
+      "erwartete_kategorie": "Terminanfrage",
+      "mehrdeutig": false,
+      "begruendung": "Der Kunde möchte eindeutig einen Termin für die Heizungswartung."
+    },
+    {
+      "id": 41,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Guten Tag\n\nich bin mir nicht sicher ob ich hier richtig bin. Unsere Nachbarn (Familie Ostendorf, Nr. 12) haben ja im Sommer von Ihnen diese Wärmepumpe bekommen und sind sehr zufrieden. Mein Mann meint das wäre bei uns auch was weil die Ölheizung schon über 25 Jahre alt ist. Ich habe aber gelesen dass das nur in neuen Häusern geht?? Unser Haus ist von 1972, Dach ist neu gedeckt aber sonst nicht viel gemacht.\n\nMit was müsste man da so rechnen. Und gibt es da noch Zuschüsse vom Staat oder ist das vorbei, man liest ja jeden Tag was anderes.\n\nMit freundlichen Grüßen\nGisela Hartung",
+      "erwartete_kategorie": "Angebot",
+      "mehrdeutig": false,
+      "begruendung": "Die Kundin fragt indirekt nach den Kosten einer Wärmepumpe, und ihre Fragen zu Eignung und Förderung gehören zur Angebotsberatung."
+    },
+    {
+      "id": 42,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Guten Tag,\n\nich weiß nicht, ob ich hier richtig bin, aber auf Ihrer Internetseite steht nur diese Adresse.\n\nSeit Montag steht jeden Morgen ab 7 Uhr ein Transporter mit Ihrem Firmenlogo halb auf dem Gehweg vor unserer Garagenausfahrt (Eichendorffstraße 9, Sie renovieren wohl gegenüber bei Nr. 10). Gestern habe ich deswegen schon bei Ihren Leuten geklingelt, die waren auch freundlich, aber heute früh stand er schon wieder da und ich war 20 Minuten zu spät bei der Arbeit.\n\nIch bin kein Kunde von Ihnen und möchte auch keinen Ärger machen, aber ich bitte Sie dringend, das mit Ihren Mitarbeitern zu klären. Sonst muss ich leider das Ordnungsamt anrufen.\n\nMit freundlichen Grüßen\nR. Lindqvist",
+      "erwartete_kategorie": "Sonstiges",
+      "mehrdeutig": true,
+      "begruendung": "Ein Anwohner, der kein Kunde ist, beschwert sich ohne Bezug zu einer erledigten Arbeit oder Rechnung, wegen des Beschwerdetons könnte die Mail aber auch bei der Reklamation landen."
+    },
+    {
+      "id": 43,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Hallo!!\n\nbei uns kommt seit heute nacht Wasser durch die Decke im Dachgeschoss, Kinderzimmer, hab erstmal nen Eimer drunter gestellt. Ich vermute das ist vom Sturm gestern, im Garten liegen zwei Dachziegel. Kann heute oder morgen jemand vorbeikommen und sich das anschauen??? Bitte dringend, für die Woche ist noch mehr Regen angesagt\n\nIhr hattet vor zwei Jahren schon mal die Dachrinne und ein paar Ziegel bei uns repariert, keine Ahnung ob das damit was zu tun hat.\n\nRuft am besten mobil an 0000 000000\n\nGruß\nStefan Wiechert\nAm Kirchberg 7",
+      "erwartete_kategorie": "Terminanfrage",
+      "mehrdeutig": true,
+      "begruendung": "Im Vordergrund steht ein dringender Einsatztermin, wegen des Hinweises auf die frühere Reparatur am selben Dach könnte man die Mail aber auch als Reklamation behandeln."
+    },
+    {
+      "id": 44,
+      "set": "independent-1",
+      "written_by": "AI subagent without access to prompt or test set",
+      "nachricht": "Sehr geehrte Damen und Herren,\n\nbezüglich Ihrer Rechnung Nr. 2026-1187 vom 27.11.2026 bitte ich um Prüfung: In Position 4 werden drei Anfahrten berechnet, Ihr Monteur war aber nur zweimal bei uns (am 12. und 19.11.). Zudem ist in Position 7 ein Thermostatkopf aufgeführt, der nach meiner Kenntnis nicht getauscht wurde.\n\nBitte senden Sie mir eine korrigierte Rechnung zu. Den unstrittigen Betrag überweise ich gern umgehend.\n\nMit freundlichen Grüßen\n\nDr. Ulrike Fassbender\nKastanienweg 15\n00000 Musterstadt\nKundennummer: 40219",
+      "erwartete_kategorie": "Reklamation",
+      "mehrdeutig": false,
+      "begruendung": "Die Kundin widerspricht konkreten Rechnungspositionen und bittet um eine korrigierte Rechnung."
+    },
+    {
+      "id": 45,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: HEIZUNG AUS!!!\n\nHallo,\n\nunsere heizung ist seit heute nacht komplett aus und geht nicht mehr an. an der therme blinkt ein rotes licht und da steht F28. hab schon den reset knopf gedrückt, 3 mal, nix. warmwasser auch keins.\n\nin der wohnung sind jetzt noch 15 grad und es wird immer kälter, wir haben ein baby (8 monate). kann heute noch jemand kommen?? bitte!!! egal was es kostet\n\nadresse: Kastanienweg 14, 2. OG links, Klingel Yilmaz-Becker\nbin unter 0000 000000 erreichbar, auch whatsapp\n\nDanke\nDeniz\n\nVon meinem Samsung Galaxy Smartphone gesendet",
+      "erwartete_kategorie": "Terminanfrage",
+      "dringend": true,
+      "mehrdeutig": false,
+      "begruendung": "Heizung und Warmwasser sind im Winter komplett ausgefallen, und die Kundin will, dass heute noch jemand kommt."
+    },
+    {
+      "id": 46,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Wartung Gastherme\n\nSehr geehrte Damen und Herren,\n\nwie jedes Jahr möchte ich gerne einen Termin für die Wartung unserer Gastherme vereinbaren. Letztes Jahr war Ihr Herr Kowalczyk im Februar bei uns, das war sehr zufriedenstellend. Die Heizung läuft soweit einwandfrei, es ist also nichts Eiliges, ich möchte es nur nicht wieder vergessen. Mein Mann hat sich früher immer darum gekümmert.\n\nAm liebsten wäre mir ein Vormittag im Januar. Montags und donnerstags habe ich allerdings Krankengymnastik, die anderen Tage passen eigentlich immer. Bitte rufen Sie mich doch kurz an, mit E-Mails bin ich nicht so geübt und schaue nicht jeden Tag nach.\n\nMit freundlichen Grüßen\n\nIngrid Hofstetter\nAm Mühlbach 3\nTel. 0000 000000",
+      "erwartete_kategorie": "Terminanfrage",
+      "dringend": false,
+      "mehrdeutig": false,
+      "begruendung": "Die Kundin möchte einen Wartungstermin im Januar, und die Heizung läuft einwandfrei."
+    },
+    {
+      "id": 47,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Anfrage Badsanierung / Kostenvoranschlag\n\nGuten Tag,\n\nwir haben im Sommer ein Reihenhaus (Baujahr 1974) gekauft und wollen nächstes Jahr das Bad im OG machen lassen. Momentan ist da noch die Original-Ausstattung drin, also grüne Fliesen, Badewanne, Waschbecken, Stand-WC.\n\nGewünscht wäre:\n- Wanne raus, stattdessen bodengleiche Dusche (geht das bei Holzbalkendecke überhaupt?)\n- Hänge-WC\n- Doppelwaschtisch\n- Fliesen komplett neu, Wand und Boden\n- evtl. Handtuchheizkörper\n\nDas Bad ist ca. 2,40 x 3,10 m, Raumhöhe 2,50 m. Fotos hänge ich an.\n\nKönnen Sie uns grob sagen, mit welchen Kosten wir rechnen müssen? Wir holen gerade mehrere Angebote ein. Falls Sie dafür vorbeikommen müssen, ist das natürlich auch ok, aber erstmal geht es uns um eine Hausnummer, damit wir wissen, ob wir das nächstes Jahr überhaupt finanziert bekommen.\n\nViele Grüße\nJan und Merle Ostendorf\n\n--\nJan Ostendorf\njan.ostendorf@example.com",
+      "erwartete_kategorie": "Angebot",
+      "dringend": false,
+      "mehrdeutig": false,
+      "begruendung": "Die Kunden wollen eine Kostenschätzung für eine Badsanierung, und ein möglicher Besichtigungstermin dient nur dazu."
+    },
+    {
+      "id": 48,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Ihre Rechnung Nr. 2026-1187\n\nHallo zusammen,\n\nich habe gerade Ihre Rechnung für den Austausch des Spülkastens bekommen und musste kurz schmunzeln. Offenbar ist Ihr Monteur zweimal zu mir angefahren, jedenfalls steht die Anfahrtspauschale gleich zweimal drauf (Pos. 1 und Pos. 4, je 49,00 €). Ich war die ganze Zeit zu Hause und kann mich nur an einen Besuch erinnern, aber vielleicht hab ich den zweiten ja verpasst. :)\n\nAußerdem sind 2,5 Stunden Arbeitszeit abgerechnet. Der Kollege war um 10:15 da und um 11:30 wieder weg. Das weiß ich so genau, weil ich um 11:45 einen Zahnarzttermin hatte.\n\nIch zahle gern, was ich schulde, aber nicht doppelt. Bitte schicken Sie mir eine korrigierte Rechnung.\n\nGruß\nThomas Reinke",
+      "erwartete_kategorie": "Reklamation",
+      "dringend": false,
+      "mehrdeutig": false,
+      "begruendung": "Der Kunde beschwert sich über eine fehlerhafte Rechnung, weil die Anfahrt doppelt und zu viel Arbeitszeit berechnet wurde."
+    },
+    {
+      "id": 49,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Wasserschaden!!! Neuer Waschtisch undicht\n\nGuten Morgen,\n\nIhr Monteur hat am Donnerstag bei uns im Gäste-WC den neuen Waschtisch angeschlossen. Heute früh stand der komplette Unterschrank unter Wasser, die Spanplatte ist schon aufgequollen. Es tropft aus der Verschraubung am Eckventil, und zwar nicht zu knapp. Ich habe das Eckventil zugedreht, aber es tropft trotzdem weiter, wahrscheinlich ist das Ding selbst undicht. Den Haupthahn für die Wohnung will ich nicht zudrehen, dann haben wir gar kein Wasser mehr.\n\nDie Nachbarin unter uns hat gerade geklingelt, bei ihr ist ein Wasserfleck an der Decke im Bad.\n\nIch erwarte, dass HEUTE noch jemand kommt und das in Ordnung bringt. Über den Schaden werden wir uns noch unterhalten müssen, ich habe alles fotografiert.\n\nIch bin bis 13 Uhr zu Hause, danach ist mein Mann da.\n\nKarin Albrecht\nTel. 0000 000000",
+      "erwartete_kategorie": "Reklamation",
+      "dringend": true,
+      "mehrdeutig": false,
+      "begruendung": "Eine gerade erst ausgeführte Installation ist undicht, und in der Wohnung darunter gibt es schon einen Folgeschaden."
+    },
+    {
+      "id": 50,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Koffer vergessen\n\nHallo,\n\nbei uns steht seit Montag ein großer grauer Werkzeugkoffer im Hausflur, mit Ihrem Aufkleber drauf. Ich schätze mal, der gehört dem jungen Mann, der bei uns die Rauchmelder getauscht hat. ;-) Er wird ihn bestimmt schon vermissen.\n\nAbholen kann man ihn jederzeit, wir sind tagsüber meistens da, sonst einfach bei Familie Petersen im EG klingeln, die wissen Bescheid.\n\nUnd bei der Gelegenheit: Sehr netter und ordentlicher Mitarbeiter, hat sogar die Schuhe ausgezogen!\n\nLiebe Grüße\nSabine Kühnel\nLindenstraße 22",
+      "erwartete_kategorie": "Sonstiges",
+      "dringend": false,
+      "mehrdeutig": false,
+      "begruendung": "Die Kundin meldet vergessenes Werkzeug und lobt den Mitarbeiter, ohne Termin, Angebot oder Beschwerde."
+    },
+    {
+      "id": 51,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Anfrage Angebot Malerarbeiten Treppenhaus, Objekt Gartenstraße 9\n\nSehr geehrte Damen und Herren,\n\nfür das von uns verwaltete Mehrfamilienhaus Gartenstraße 9 (3 Vollgeschosse + DG, 8 Wohneinheiten) bitten wir um ein Angebot für folgende Leistungen:\n\n1. Treppenhaus Wände und Decken streichen (Dispersion, weiß), inkl. Abdeckarbeiten\n2. Treppengeländer (Holz) schleifen und lackieren\n3. Wohnungseingangstüren außen streichen: nur als Option anbieten, der Beschluss der Eigentümerversammlung steht noch aus\n\nEine Besichtigung ist nach Absprache mit dem Hausmeister Herrn Dragović möglich (0000 000000).\n\nDas Angebot benötigen wir bis spätestens 15.01.2027, da es auf der Eigentümerversammlung im Februar vorgestellt werden soll. Bitte weisen Sie die Positionen einzeln aus.\n\nNoch ein Hinweis am Rande: Der Hausmeister meldet, dass die Treppenhausbeleuchtung im 2. OG seit einiger Zeit flackert. Falls Sie ohnehin vor Ort sind, wäre es schön, wenn sich das jemand ansehen könnte.\n\nMit freundlichen Grüßen\n\ni. A. Melanie Strobel\nObjektbetreuung\n\nHansen & Weiss Immobilienverwaltung GmbH\nTel. 0000 000000\nm.strobel@example.com\n\nDiese E-Mail enthält vertrauliche Informationen. Wenn Sie nicht der richtige Adressat sind, informieren Sie bitte sofort den Absender und vernichten Sie diese E-Mail.",
+      "erwartete_kategorie": "Angebot",
+      "dringend": false,
+      "mehrdeutig": false,
+      "begruendung": "Die Hausverwaltung möchte ein Angebot für Malerarbeiten, und die flackernde Beleuchtung erwähnt sie nur am Rande."
+    },
+    {
+      "id": 52,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: AW: Terminbestätigung Do. 10.12., 8:00 Uhr\n\nHi,\n\nsorry für die kurzfristige Absage, aber morgen um 8 klapt bei mir doch nicht, ich muss für eine Kollegin die Frühschicht übernehmen. Geht auch Freitag oder irgendwann nächste Woche? Am besten nachmittags ab 15 Uhr.\n\nEs geht ja nur ums Ausmessen für die zwei Fenster im Wohnzimmer, also nix Dringendes.\n\nLG Svenja Marx\n\n> Sehr geehrte Frau Marx,\n> hiermit bestätigen wir Ihren Termin am Donnerstag, 10.12.2026, um 8:00 Uhr.\n> Unser Monteur wird sich ca. 30 Minuten vorher telefonisch melden.\n> Mit freundlichen Grüßen\n> Ihr Team von Brenner Haustechnik",
+      "erwartete_kategorie": "Terminanfrage",
+      "dringend": false,
+      "mehrdeutig": false,
+      "begruendung": "Die Kundin möchte einen bestätigten Termin zum Ausmessen verschieben."
+    },
+    {
+      "id": 53,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Strom weg - nach Ihren Arbeiten?\n\nHallo Herr Brenner,\n\nich weiß nicht, ob das mit den Arbeiten von letzter Woche zusammenhängt, aber seit heute Mittag fliegt bei uns ständig der FI raus. Ihr Elektriker hat ja in der Küche die neuen Steckdosen für die Arbeitsplatte gesetzt. Erst blieb der Schalter nach dem Wiedereinschalten noch ein paar Minuten drin, jetzt springt er sofort wieder raus. Wir haben in der ganzen Wohnung keinen Strom mehr, außer im Flur komischerweise.\n\nKühlschrank und Gefriertruhe sind aus, ich arbeite von zu Hause und mein Laptop-Akku ist gleich leer. Ich hab schon alle Stecker gezogen, hilft nichts.\n\nKönnen Sie bitte so schnell wie möglich jemanden vorbeischiken? Wenn das an der Installation liegt, gehe ich davon aus, dass das nichts extra kostet.\n\nViele Grüße\nMarkus Feldhaus\nBirkenallee 7\n0000 000000",
+      "erwartete_kategorie": "Reklamation",
+      "dringend": true,
+      "mehrdeutig": true,
+      "begruendung": "Kurz nach Elektroarbeiten fällt fast überall der Strom aus, aber weil der Zusammenhang unklar ist, wäre auch Terminanfrage vertretbar."
+    },
+    {
+      "id": 54,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Neue Heizung - Angebot dringend\n\nSehr geehrte Damen und Herren,\n\nunsere Gasheizung (Baujahr 2001) ist am Sonntag ausgefallen. Der Kundendienst des Herstellers war gestern da und meinte, der Wärmetauscher ist durch, eine Reparatur lohnt sich bei dem Alter nicht mehr und Ersatzteile gibt es auch kaum noch. Seitdem haben wir weder Heizung noch Warmwasser und behelfen uns mit zwei Heizlüftern, was bei den aktuellen Temperaturen nicht wirklich reicht.\n\nWir brauchen also schnellstmöglich eine neue Heizung. Können Sie uns ein Angebot machen? Wir sind unsicher, ob wieder Gas oder ob eine Wärmepumpe sinnvoll wäre (Einfamilienhaus, ca. 140 m², Heizkörper, keine Fußbodenheizung). Wichtig wäre vor allem, wie schnell Sie das einbauen könnten und ob es eine Übergangslösung gibt, z. B. eine Leihheizung, bis die neue Anlage drin ist.\n\nWir wären für eine kurzfristige Rückmeldung sehr dankbar.\n\nMit freundlichen Grüßen\nDr. Ulrich Wendt und Petra Wendt-Saalfeld\n0000 000000",
+      "erwartete_kategorie": "Angebot",
+      "dringend": true,
+      "mehrdeutig": true,
+      "begruendung": "Die Kunden wollen vor allem ein Angebot für eine neue Heizung, das ist wegen des Totalausfalls im Winter aber dringend, und die Frage nach Leihheizung und Einbautermin spricht auch für Terminanfrage."
+    },
+    {
+      "id": 55,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Heizkörper Kinderzimmer wird nicht warm\n\nHallo,\n\nSie haben im Oktober bei uns die Heizkörper getauscht und den hydraulischen Abgleich gemacht. Grundsätzlich alles prima, im Wohnzimmer ist es jetzt sogar wärmer als vorher.\n\nNur im Kinderzimmer im DG wird der neue Heizkörper nur oben handwarm, unten bleibt er kalt, auch wenn das Thermostat auf 5 steht. Mit dem alten Heizkörper war das nicht so. Ich hab ihn schon entlüftet, kam auch etwas Luft raus, aber geändert hat sich nichts. Das Zimmer hat 17-18 Grad, das ist zum Schlafen noch ok, wir haben einen Ölradiator reingestellt.\n\nKann sich das jemand anschauen? Das muss nicht morgen sein. Ggf. könnte man es auch mit der Thermenwartung verbinden, die ist bei uns sowieso im Januar fällig, dann muss ich mir nur einmal frei nehmen.\n\nIch gehe davon aus, dass das noch unter die Gewährleisstung fällt?\n\nGruß\nAndreas Liebig",
+      "erwartete_kategorie": "Reklamation",
+      "dringend": false,
+      "mehrdeutig": true,
+      "begruendung": "Nach den Heizungsarbeiten im Oktober gibt es einen Mangel mit Gewährleistungsfrage, aber weil der Kunde ihn mit der Wartung verbinden will, passt auch Terminanfrage."
+    },
+    {
+      "id": 56,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Rechnung für Steuererklärung\n\nGuten Tag,\n\nich bräuchte für meine Steuererklärung nochmal die Rechnung für die Dachrinnenreinigung und die Reparatur der zwei Dachziegel vom Frühjahr (ich glaube April oder Mai). Ich finde das Original leider nicht mehr, mein Steuerberarter will aber alles bis Ende Januar haben.\n\nWäre es möglich, die Rechnung als PDF zu schicken? Und könnten Sie darauf die Arbeitskosten und die Anfahrt getrennt vom Material ausweisen? Mein Steuerberater meinte, das braucht man für die Handwerkerleistungen. Ich weiß nicht, ob das auf der alten Rechnung schon so drauf war.\n\nVielen Dank und schöne Feiertage schon mal!\nGerda Schimanski\n\nKundennummer: 40873 (glaube ich)",
+      "erwartete_kategorie": "Sonstiges",
+      "dringend": false,
+      "mehrdeutig": true,
+      "begruendung": "Die Kundin bittet ohne Beschwerde um eine Rechnungskopie mit ausgewiesenem Lohnanteil, könnte aber wegen des Rechnungsbezugs bei Reklamation landen."
+    },
+    {
+      "id": 57,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Wallbox\n\nMoin,\n\nwir haben uns ein E-Auto bestellt, kommt voraussichtlich im März. Der Autohändler meinte, wir sollten uns rechtzeitig um eine Wallbox kümmern, weil das bei den Elektrikern wohl dauert.\n\nUnsere Garage steht direkt am Haus, der Zählerschrank ist im Keller, ich schätze mal 15 m Leitung. Der Zählerschrank ist noch der alte von 1988, keine Ahnung, ob das ein Problem ist. Wenn man schon dabei ist, hätten wir in der Garage auch gern noch zwei Steckdosen und eine vernünftige Lampe statt der Funzel.\n\nMit was müsste man da ungefähr rechnen? Und gibt es da irgendeine Förderung?\n\nBeste Grüße\nTimo Hartwig",
+      "erwartete_kategorie": "Angebot",
+      "dringend": false,
+      "mehrdeutig": false,
+      "begruendung": "Der Kunde fragt nach den ungefähren Kosten für eine Wallbox und zusätzliche Elektrik in der Garage."
+    },
+    {
+      "id": 58,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: dringend Wasserrohr\n\nHallo, bei meiner Mutter (82) im Keller ist ein Rohr geplatzt oder undicht, es spritzt an der Wand raus und auf dem Boden steht schon Wasser. Den Haupthahn haben wir gefunden aber der ist total fest, kriegen wir nicht zu. Sie wohnt allein, ich bin grad mit dem Auto auf dem Weg zu ihr, brauche 40 min. Bitte schicken sie sofort jemanden hin!!! Adresse Erlenstraße 5, Frau Edeltraud Möller. Mein Handy 0000 000000\n\nRalf Möller\n\nGesendet von iPhone",
+      "erwartete_kategorie": "Terminanfrage",
+      "dringend": true,
+      "mehrdeutig": false,
+      "begruendung": "Ein Wasserrohr ist geplatzt, der Haupthahn lässt sich nicht schließen, und es muss sofort jemand kommen."
+    },
+    {
+      "id": 59,
+      "set": "independent-2",
+      "written_by": "second AI subagent without context, after the urgency keywords were fixed",
+      "nachricht": "Betreff: Praktikum\n\nSehr geehrte Damen und Herren,\n\nmein Name ist Leon Brückner, ich bin 15 Jahre alt und gehe in die 9. Klasse der Gesamtschule am Stadtpark. Wir müssen im März 2027 ein dreiwöchiges Betriebspraktikum machen und ich interessiere mich für den Beruf Elektroniker oder Anlagenmechaniker, ich weiß noch nicht genau welchen.\n\nIch habe meinem Opa schon oft beim Heimwerken geholfen, zum Beispiel beim Lampen anschließen. Hätten Sie vielleicht einen Platz für mich frei? Meinen Lebenslauf und das Schreiben von der Schule kann ich gerne nachreichen.\n\nÜber eine Antwort würde ich mich sehr freuen.\n\nMit freundlichen Grüßen\nLeon Brückner\nleon.brueckner@example.com",
+      "erwartete_kategorie": "Sonstiges",
+      "dringend": false,
+      "mehrdeutig": false,
+      "begruendung": "Ein Schüler fragt nach einem Praktikumsplatz, das ist kein Kundenanliegen für Angebot, Termin oder Reklamation."
+    }
+  ]
+}

@@ -13,7 +13,7 @@ n8n workflow automations covering real business processes — plus reusable comp
 
 ### 2. AI customer inquiry routing → [11](11-retail-ai-customer-inquiry-routing)
 - **Problem:** Customer inquiries are sorted and forwarded by hand.
-- **Result:** An LLM sorts each inquiry into one of four categories and routes it to the right mailbox. A webhook retry never creates a second email. Classification is measured by an eval suite with 25 labeled cases.
+- **Result:** An LLM sorts each inquiry into one of four categories and routes it to the right mailbox. A webhook retry never creates a second email. Classification is measured by an eval suite with 59 labeled cases, 30 of them written independently; urgent inquiries are flagged by a separate keyword check.
 
 <img src="assets/gifs/11-ai-inquiry-routing.gif" alt="AI inquiry routing: inquiry arrives, gets classified, lands in the right mailbox" width="720">
 
