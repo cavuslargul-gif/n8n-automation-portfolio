@@ -1,0 +1,95 @@
+{
+  "name": "91 - Return Request",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Retouren\nKunde meldet eine Rückgabe, das Lager bekommt eine Mail mit Bestellnummer und Grund.",
+        "height": 260,
+        "width": 520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        -300
+      ],
+      "id": "node1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "formTitle": "Rückgabe anmelden",
+        "formDescription": "Bitte Bestellnummer und Grund angeben.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Bestellnummer",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Grund",
+              "requiredField": true,
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        200
+      ],
+      "id": "node2",
+      "name": "Formular",
+      "webhookId": "your-webhook-id"
+    },
+    {
+      "parameters": {
+        "sendTo": "lager@example.com",
+        "subject": "=Rückgabe {{ $json.Bestellnummer }}",
+        "emailType": "text",
+        "message": "=Grund: {{ $json.Grund }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        200
+      ],
+      "id": "node3",
+      "name": "Mail an Lager",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "your-gmail-credential-id",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Formular": {
+      "main": [
+        [
+          {
+            "node": "Mail an Lager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "placeholder",
+  "meta": {},
+  "id": "your-workflow-id",
+  "tags": []
+}

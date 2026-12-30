@@ -1,0 +1,125 @@
+{
+  "name": "92 - Appointment Reminder",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Terminerinnerung\nLäuft täglich um 7 Uhr und erinnert an Termine am nächsten Tag.\n\nBei Störungen den Betrieb anrufen: 0171 3920047\n\nAbsender ist das Betriebspostfach.",
+        "height": 260,
+        "width": 520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        -300
+      ],
+      "id": "node1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "node2",
+      "name": "Täglich 7 Uhr"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "kunde",
+              "type": "string",
+              "value": "Testkunde 1"
+            },
+            {
+              "id": "a2",
+              "name": "termin",
+              "type": "string",
+              "value": "={{ $now.plus({ days: 1 }).toFormat('dd.MM.yyyy') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        200
+      ],
+      "id": "node3",
+      "name": "Beispieltermin"
+    },
+    {
+      "parameters": {
+        "sendTo": "kunde@example.com",
+        "subject": "=Ihr Termin am {{ $json.termin }}",
+        "emailType": "text",
+        "message": "=Guten Tag {{ $json.kunde }},\n\nwir kommen morgen zwischen 8 und 12 Uhr.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        200
+      ],
+      "id": "node4",
+      "name": "Erinnerung senden",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "your-gmail-credential-id",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Täglich 7 Uhr": {
+      "main": [
+        [
+          {
+            "node": "Beispieltermin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Beispieltermin": {
+      "main": [
+        [
+          {
+            "node": "Erinnerung senden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "placeholder",
+  "meta": {},
+  "id": "your-workflow-id",
+  "tags": []
+}

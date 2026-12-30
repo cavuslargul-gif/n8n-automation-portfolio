@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "Name": "Testgast 1",
+      "Zimmernummer": 204,
+      "Uhrzeit": "13:00"
+    },
+    {
+      "id": 2,
+      "Name": "Henrike Wollschläger",
+      "Zimmernummer": 311,
+      "Uhrzeit": "14:30"
+    },
+    {
+      "id": 3,
+      "Name": "Testgast 3",
+      "Zimmernummer": 118,
+      "Uhrzeit": "12:00"
+    }
+  ]
+}
