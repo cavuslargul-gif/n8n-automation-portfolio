@@ -1,0 +1,110 @@
+{
+  "name": "97 - Backup Check",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Backup-Prüfung\nPrüft jeden Morgen, ob die Sicherung der Nacht vorhanden ist.\n\nServer: 243.18.7.52, Ordner backups/n8n",
+        "height": 260,
+        "width": 520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        -300
+      ],
+      "id": "node1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "node2",
+      "name": "Täglich 8 Uhr"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8080/backup-status",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        200
+      ],
+      "id": "node3",
+      "name": "Status abfragen"
+    },
+    {
+      "parameters": {
+        "sendTo": "technik@example.com",
+        "subject": "Sicherung prüfen",
+        "emailType": "text",
+        "message": "=Letzte Sicherung: {{ $json.zeitpunkt }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        200
+      ],
+      "id": "node4",
+      "name": "Meldung senden",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "your-gmail-credential-id",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Täglich 8 Uhr": {
+      "main": [
+        [
+          {
+            "node": "Status abfragen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status abfragen": {
+      "main": [
+        [
+          {
+            "node": "Meldung senden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "placeholder",
+  "meta": {},
+  "id": "your-workflow-id",
+  "tags": []
+}

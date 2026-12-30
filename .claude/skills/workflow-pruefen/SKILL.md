@@ -1,6 +1,6 @@
 ---
 name: workflow-pruefen
-description: Prüft genau einen Workflow-Ordner dieses Repos vor der Veröffentlichung auf Zugangsdaten, private Adressen und Webhooks, Personennamen, Telefonnummern, Anschriften, Bankverbindungen und eine fehlende README. Gibt nur eine Fundliste aus und ändert nichts.
+description: Prüft genau einen Workflow-Ordner dieses Repos vor der Veröffentlichung auf Zugangsdaten, private Adressen und Webhooks, Personennamen, Telefonnummern, Anschriften, Bankverbindungen, interne Angaben wie Server-IPs und eine fehlende README. Gibt nur eine Fundliste aus und ändert nichts.
 argument-hint: "[ordner]"
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Bash(uv run python scripts/check-sanitized.py) Bash(python3 scripts/check-sanitized.py)
@@ -17,7 +17,9 @@ Fehlt der Ordnername oder gibt es den Ordner nicht, sag das und hör auf. Rate k
 1. Starte im Hauptordner des Repos `uv run python scripts/check-sanitized.py`. Ohne `uv` nimm `python3 scripts/check-sanitized.py`.
    Das Skript prüft immer das ganze Repo. Übernimm nur Zeilen, die mit dem geprüften Ordner beginnen. Zähle die übrigen nur.
 2. Liste alle Dateien des Ordners auf, auch in Unterordnern und auch versteckte wie `.env`. Lies jede Textdatei ganz, nicht nur JSON und Markdown: Das Skript öffnet zum Beispiel `.sh`, `.sql` und `.env.example` nicht.
-3. Prüfe die sechs Regeln unten. Sie decken ab, was das Skript nicht sieht.
+   Sieh dir Bilddateien im Ordner ebenfalls an. Screenshots zeigen oft Tokens, Adressen oder Namen, und dort sucht kein Skript.
+   Bilder, die nur verlinkt sind, lädst du nicht herunter. Nenne sie mit Datei und Zeile unter „Nicht geprüft“, damit der Mensch sie ansieht.
+3. Prüfe die sieben Regeln unten. Sie decken ab, was das Skript nicht sieht.
 4. Berichte im Format unten.
 
 ## Regeln
@@ -47,6 +49,8 @@ Kein Fund sind:
 
 **Bankverbindungen:** Ein Fund ist jede IBAN, jede Kontonummer mit Bankleitzahl und jede Kartennummer, auch wenn die Prüfziffer nicht stimmt. IBAN, BIC und Bankname an derselben Stelle zählen zusammen als ein Fund. Kein Fund ist nur eine Nummer aus lauter Nullen nach dem Länderkürzel, zum Beispiel `DE00 0000 0000 0000 0000 00`.
 
+**Interne Angaben:** Ein Fund ist jede Angabe, die verrät, wo etwas läuft oder wem ein Rechner gehört: IP-Adressen, Server- oder VPS-IDs und lokale Pfade mit Benutzernamen wie `C:\Users\...` oder `/home/...`. Kein Fund sind `localhost`, `127.0.0.1`, `0.0.0.0`, die Beispielbereiche `192.0.2.x`, `198.51.100.x` und `203.0.113.x` sowie relative Pfade und Pfade mit Platzhaltern wie `C:\Users\<name>`.
+
 ## Zählen
 
 Dieselbe Person, Nummer, Anschrift, Bankverbindung oder derselbe Schlüssel ist ein Fund, auch bei mehreren Stellen. Nenne dann alle Stellen. Meldet das Skript etwas, das du auch selbst gesehen hast, zählt es einmal.
@@ -67,9 +71,9 @@ Ergebnis: <Anzahl> Funde
 Skript: <Befehl>, Exit-Code, <Anzahl> Funde in diesem Ordner, <Anzahl> in anderen
 Gelesen: <alle Dateien>
 Ausgenommen: <Fall und Begründung, oder keine>
-Nicht geprüft: Git-Verlauf<, dazu zum Beispiel Bilder und verlinkte Screenshots>
+Nicht geprüft: Git-Verlauf<, dazu verlinkte Bilder mit Datei und Zeile>
 ```
 
-Art ist eine von: Zugangsdaten (auch alles aus dem Skript), Name, Telefonnummer, Anschrift, Bankverbindung, README.
+Art ist eine von: Zugangsdaten (auch alles aus dem Skript), Name, Telefonnummer, Anschrift, Bankverbindung, Interne Angabe, README.
 
 Ließ sich das Skript nicht starten oder eine Datei nicht lesen, schreib als Ergebnis „unvollständig, bisher <Anzahl> Funde“ und den Grund unter „Nicht geprüft“. Sperrt eine Berechtigungsregel eine Datei, umgehe sie nicht über die Shell, sondern nenne die Datei dort. Eine Prüfung, die nicht lief, darf nie wie ein sauberes Ergebnis aussehen.
