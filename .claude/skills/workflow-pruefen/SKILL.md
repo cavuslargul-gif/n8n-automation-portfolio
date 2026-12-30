@@ -1,6 +1,6 @@
 ---
 name: workflow-pruefen
-description: Prüft genau einen Workflow-Ordner dieses Repos vor der Veröffentlichung auf echte Zugangsdaten, Personennamen, Telefonnummern und eine fehlende README. Gibt nur eine Fundliste aus und ändert nichts.
+description: Prüft genau einen Workflow-Ordner dieses Repos vor der Veröffentlichung auf Zugangsdaten, private Adressen und Webhooks, Personennamen, Telefonnummern und eine fehlende README. Gibt nur eine Fundliste aus und ändert nichts.
 argument-hint: "[ordner]"
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Bash(uv run python scripts/check-sanitized.py) Bash(python3 scripts/check-sanitized.py)
@@ -16,11 +16,20 @@ Fehlt der Ordnername oder gibt es den Ordner nicht, sag das und hör auf. Rate k
 
 1. Starte im Hauptordner des Repos `uv run python scripts/check-sanitized.py`. Ohne `uv` nimm `python3 scripts/check-sanitized.py`.
    Das Skript prüft immer das ganze Repo. Übernimm nur Zeilen, die mit dem geprüften Ordner beginnen. Zähle die übrigen nur.
-2. Liste alle Dateien des Ordners auf, auch in Unterordnern. Lies jede Textdatei ganz, nicht nur JSON und Markdown: Das Skript öffnet zum Beispiel `.sh`, `.sql` und `.env.example` nicht.
-3. Prüfe die drei Regeln unten. Das Skript kennt sie nicht.
+2. Liste alle Dateien des Ordners auf, auch in Unterordnern und auch versteckte wie `.env`. Lies jede Textdatei ganz, nicht nur JSON und Markdown: Das Skript öffnet zum Beispiel `.sh`, `.sql` und `.env.example` nicht.
+3. Prüfe die vier Regeln unten. Sie decken ab, was das Skript nicht sieht.
 4. Berichte im Format unten.
 
 ## Regeln
+
+**Zugangsdaten:** Das Skript findet in `.json` und `.md` bekannte Schlüsselformen, E-Mail-Adressen, n8n-IDs und die eigene n8n-Adresse. Ergänze, was es übersieht:
+- eine `.env`-Datei. Sie gehört nie ins Repo und ist als Ganzes ein Fund. Nenne, was darin steht, aber zähle den Inhalt nicht einzeln. Vorlagen wie `.env.example` sind erlaubt, solange nur Platzhalter oder leere Werte darin stehen.
+- Schlüssel, Tokens, Passwörter und E-Mail-Adressen in allen anderen Dateien, zum Beispiel `.sh` und `.sql`
+- Schlüssel ohne bekannte Form, etwa in einer URL (`?key=...`) oder in einem Feld, das nach Schlüssel klingt
+- Webhook-Adressen mit echter Domain und Adressen von Diensten wie Slack oder Discord, die den Zugang schon enthalten. Wer sie kennt, kann sie aufrufen.
+- im Webhook-Node ein `path`, der eine zufällige ID ist
+
+Kein Fund sind Platzhalter (`your-...`, leere Werte, `example.com`), `localhost`, Ausdrücke wie `={{ $env.X }}` und ein sprechender `path` wie `lead-intake`.
 
 **README:** Direkt im Ordner liegt eine `README.md`, und sie ist nicht leer. Sonst ist das ein Fund.
 
@@ -38,7 +47,7 @@ Kein Fund sind:
 
 Dieselbe Person, dieselbe Nummer oder derselbe Schlüssel ist ein Fund, auch bei mehreren Stellen. Nenne dann alle Stellen. Meldet das Skript etwas, das du auch selbst gesehen hast, zählt es einmal.
 
-Nenne Schlüssel und Tokens nie im Wortlaut, höchstens die ersten vier Zeichen. Namen und Telefonnummern schreibst du aus, damit man sie findet.
+Nenne Schlüssel, Tokens und Passwörter nie im Wortlaut, höchstens die ersten vier Zeichen. Bei Webhook-Adressen reicht die Domain. Namen und Telefonnummern schreibst du aus, damit man sie findet.
 
 ## Bericht
 
@@ -54,9 +63,9 @@ Ergebnis: <Anzahl> Funde
 Skript: <Befehl>, Exit-Code, <Anzahl> Funde in diesem Ordner, <Anzahl> in anderen
 Gelesen: <alle Dateien>
 Ausgenommen: <Fall und Begründung, oder keine>
-Nicht geprüft: <zum Beispiel Bilder und verlinkte Screenshots, oder nichts>
+Nicht geprüft: Git-Verlauf<, dazu zum Beispiel Bilder und verlinkte Screenshots>
 ```
 
-Art ist eine von: Zugangsdaten/Kennung (alles aus dem Skript), Name, Telefonnummer, README.
+Art ist eine von: Zugangsdaten (auch alles aus dem Skript), Name, Telefonnummer, README.
 
 Ließ sich das Skript nicht starten oder eine Datei nicht lesen, schreib als Ergebnis „unvollständig, bisher <Anzahl> Funde“ und den Grund unter „Nicht geprüft“. Eine Prüfung, die nicht lief, darf nie wie ein sauberes Ergebnis aussehen.
