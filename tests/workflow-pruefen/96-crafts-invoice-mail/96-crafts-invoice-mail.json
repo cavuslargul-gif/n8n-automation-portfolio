@@ -1,0 +1,95 @@
+{
+  "name": "96 - Invoice Mail",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Rechnung verschicken\nNach Abschluss eines Auftrags geht die Rechnung per Mail raus.\n\nRückläufer gehen an: Tannenkoppel 14, 00917 Brunnfelde",
+        "height": 260,
+        "width": 520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        -300
+      ],
+      "id": "node1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "formTitle": "Auftrag abschließen",
+        "formDescription": "Bitte Rechnungsnummer und Betrag angeben.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Rechnungsnummer",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Betrag",
+              "requiredField": true,
+              "fieldType": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        200
+      ],
+      "id": "node2",
+      "name": "Formular",
+      "webhookId": "your-webhook-id"
+    },
+    {
+      "parameters": {
+        "sendTo": "kunde@example.com",
+        "subject": "=Rechnung {{ $json.Rechnungsnummer }}",
+        "emailType": "text",
+        "message": "=Guten Tag,\n\nbitte überweisen Sie {{ $json.Betrag }} Euro auf DE12 9990 0099 0123 4567 89.\n\nVielen Dank für Ihren Auftrag.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        200
+      ],
+      "id": "node3",
+      "name": "Rechnung senden",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "your-gmail-credential-id",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Formular": {
+      "main": [
+        [
+          {
+            "node": "Rechnung senden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "placeholder",
+  "meta": {},
+  "id": "your-workflow-id",
+  "tags": []
+}

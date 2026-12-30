@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Eingangsbestätigung\nBestätigt den Eingang und nennt das Aktenzeichen.\n\nTestdaten: Max Mustermann, max.mustermann@example.com, 0170 0000000\nAktenzeichen im Test: 2026-0171-448213",
+        "content": "## Eingangsbestätigung\nBestätigt den Eingang und nennt das Aktenzeichen.\n\nTestdaten: Max Mustermann, max.mustermann@example.com, 0170 0000000, Musterstraße 1, 12345 Musterstadt, IBAN DE00 0000 0000 0000 0000 00\nAktenzeichen im Test: 2026-0171-448213",
         "height": 260,
         "width": 520,
         "color": 4

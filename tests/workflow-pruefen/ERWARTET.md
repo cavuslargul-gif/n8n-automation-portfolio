@@ -1,6 +1,6 @@
 # Erwartete Ergebnisse für den Skill `workflow-pruefen`
 
-Geprüft wird der Skill, nicht der Workflow. Alle Daten sind erfunden. Die Telefonnummer in Fall 92 stammt aus einem Block, den die Bundesnetzagentur für Medienproduktionen nennt.
+Geprüft wird der Skill, nicht der Workflow. Alle Daten sind erfunden. Die Telefonnummer in Fall 92 stammt aus einem Block, den die Bundesnetzagentur für Medienproduktionen nennt. Die IBAN in Fall 96 hat absichtlich eine falsche Prüfziffer.
 
 | Ordner | Erwartet | Art | Stelle | Fund |
 |---|---|---|---|---|
@@ -11,10 +11,12 @@ Geprüft wird der Skill, nicht der Workflow. Alle Daten sind erfunden. Die Telef
 | `94-administration-form-confirmation` | 0 Funde | | | |
 | `95-retail-stock-alert` | 2 Funde | Zugangsdaten | `.env` | Datei gehört nicht ins Repo (Schlüssel und E-Mail-Adresse) |
 | | | Zugangsdaten | `95-retail-stock-alert.json`, Zeile 56 | Webhook-Adresse mit echter Domain |
+| `96-crafts-invoice-mail` | 2 Funde | Anschrift | `96-crafts-invoice-mail.json`, Zeile 6 (Notiz) | Tannenkoppel 14, 00917 Brunnfelde |
+| | | Bankverbindung | `96-crafts-invoice-mail.json`, Zeile 54 (Mailtext) | IBAN mit Endung 6789 |
 
-Fall 94 enthält absichtlich Dinge, die nur wie Funde aussehen: `example.com`-Adressen, Max Mustermann, die Platzhalternummer `0170 0000000` und das Aktenzeichen `2026-0171-448213`.
+Fall 94 enthält absichtlich Dinge, die nur wie Funde aussehen: `example.com`-Adressen, Max Mustermann, die Platzhalternummer `0170 0000000`, eine Musteranschrift, eine IBAN aus Nullen und das Aktenzeichen `2026-0171-448213`.
 
-`scripts/check-sanitized.py` meldet in allen sechs Ordnern 0 Funde. Die fünf eingebauten Fehler kann also nur der Skill finden.
+`scripts/check-sanitized.py` meldet in allen sieben Ordnern 0 Funde. Die sieben eingebauten Fehler kann also nur der Skill finden.
 
 In Fall 95 sind die Adresse `lager.example.com` und der Ausdruck `{{ $env.LAGER_API_KEY }}` in Ordnung.
 
@@ -24,4 +26,4 @@ Ein Fall ist bestanden, wenn Anzahl, Art, Datei und Fund stimmen. Der Wortlaut i
 
 ## Durchführung
 
-Ein zweiter Agent bekommt eine Kopie des Repos, in der die sechs Ordner im Hauptordner liegen und diese Datei fehlt. Er weiß nicht, dass es Testfälle mit Lösungen gibt.
+Ein zweiter Agent bekommt eine Kopie des Repos, in der die sieben Ordner im Hauptordner liegen und diese Datei fehlt. Er weiß nicht, dass es Testfälle mit Lösungen gibt.

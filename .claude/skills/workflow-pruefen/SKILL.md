@@ -1,6 +1,6 @@
 ---
 name: workflow-pruefen
-description: Prüft genau einen Workflow-Ordner dieses Repos vor der Veröffentlichung auf Zugangsdaten, private Adressen und Webhooks, Personennamen, Telefonnummern und eine fehlende README. Gibt nur eine Fundliste aus und ändert nichts.
+description: Prüft genau einen Workflow-Ordner dieses Repos vor der Veröffentlichung auf Zugangsdaten, private Adressen und Webhooks, Personennamen, Telefonnummern, Anschriften, Bankverbindungen und eine fehlende README. Gibt nur eine Fundliste aus und ändert nichts.
 argument-hint: "[ordner]"
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Bash(uv run python scripts/check-sanitized.py) Bash(python3 scripts/check-sanitized.py)
@@ -17,7 +17,7 @@ Fehlt der Ordnername oder gibt es den Ordner nicht, sag das und hör auf. Rate k
 1. Starte im Hauptordner des Repos `uv run python scripts/check-sanitized.py`. Ohne `uv` nimm `python3 scripts/check-sanitized.py`.
    Das Skript prüft immer das ganze Repo. Übernimm nur Zeilen, die mit dem geprüften Ordner beginnen. Zähle die übrigen nur.
 2. Liste alle Dateien des Ordners auf, auch in Unterordnern und auch versteckte wie `.env`. Lies jede Textdatei ganz, nicht nur JSON und Markdown: Das Skript öffnet zum Beispiel `.sh`, `.sql` und `.env.example` nicht.
-3. Prüfe die vier Regeln unten. Sie decken ab, was das Skript nicht sieht.
+3. Prüfe die sechs Regeln unten. Sie decken ab, was das Skript nicht sieht.
 4. Berichte im Format unten.
 
 ## Regeln
@@ -43,11 +43,15 @@ Kein Fund sind:
 
 **Telefonnummern:** Ein Fund ist jede Telefonnummer, auch in Notizen und Kommentaren. Kein Fund ist nur die Platzhalterform dieses Repos: Nach der Vorwahl stehen lauter Nullen, höchstens die letzte Ziffer ist anders, zum Beispiel `0170 0000000`. Andere Zahlen wie Bestellnummern, Beträge, Datumsangaben, Positionen und IDs sind keine Telefonnummern.
 
+**Anschriften:** Ein Fund ist jede Straße mit Hausnummer, mit oder ohne Postleitzahl und Ort. Ein Ort allein ist kein Fund. Kein Fund sind Platzhalter wie „Musterstraße 1, 12345 Musterstadt“ und Testdaten, die wie bei den Namen ausdrücklich als erfunden gekennzeichnet sind.
+
+**Bankverbindungen:** Ein Fund ist jede IBAN, jede Kontonummer mit Bankleitzahl und jede Kartennummer, auch wenn die Prüfziffer nicht stimmt. IBAN, BIC und Bankname an derselben Stelle zählen zusammen als ein Fund. Kein Fund ist nur eine Nummer aus lauter Nullen nach dem Länderkürzel, zum Beispiel `DE00 0000 0000 0000 0000 00`.
+
 ## Zählen
 
-Dieselbe Person, dieselbe Nummer oder derselbe Schlüssel ist ein Fund, auch bei mehreren Stellen. Nenne dann alle Stellen. Meldet das Skript etwas, das du auch selbst gesehen hast, zählt es einmal.
+Dieselbe Person, Nummer, Anschrift, Bankverbindung oder derselbe Schlüssel ist ein Fund, auch bei mehreren Stellen. Nenne dann alle Stellen. Meldet das Skript etwas, das du auch selbst gesehen hast, zählt es einmal.
 
-Nenne Schlüssel, Tokens und Passwörter nie im Wortlaut, höchstens die ersten vier Zeichen. Bei Webhook-Adressen reicht die Domain. Namen und Telefonnummern schreibst du aus, damit man sie findet.
+Nenne Schlüssel, Tokens und Passwörter nie im Wortlaut, höchstens die ersten vier Zeichen. Bei Webhook-Adressen reicht die Domain, bei Bankverbindungen reichen die letzten vier Ziffern. Namen, Telefonnummern und Anschriften schreibst du aus, damit man sie findet.
 
 ## Bericht
 
@@ -66,6 +70,6 @@ Ausgenommen: <Fall und Begründung, oder keine>
 Nicht geprüft: Git-Verlauf<, dazu zum Beispiel Bilder und verlinkte Screenshots>
 ```
 
-Art ist eine von: Zugangsdaten (auch alles aus dem Skript), Name, Telefonnummer, README.
+Art ist eine von: Zugangsdaten (auch alles aus dem Skript), Name, Telefonnummer, Anschrift, Bankverbindung, README.
 
-Ließ sich das Skript nicht starten oder eine Datei nicht lesen, schreib als Ergebnis „unvollständig, bisher <Anzahl> Funde“ und den Grund unter „Nicht geprüft“. Eine Prüfung, die nicht lief, darf nie wie ein sauberes Ergebnis aussehen.
+Ließ sich das Skript nicht starten oder eine Datei nicht lesen, schreib als Ergebnis „unvollständig, bisher <Anzahl> Funde“ und den Grund unter „Nicht geprüft“. Sperrt eine Berechtigungsregel eine Datei, umgehe sie nicht über die Shell, sondern nenne die Datei dort. Eine Prüfung, die nicht lief, darf nie wie ein sauberes Ergebnis aussehen.
