@@ -41,11 +41,11 @@ Kein Fund sind:
 - Rollen und Bezeichnungen wie „Testkunde 1“ oder „Sachbearbeitung“
 - Firmen, Produkte, Orte, Feldnamen wie „Nachname“ und Ausdrücke wie `{{ $json.name }}`
 - Gül Cavuslar als Autorin
-- Namen in Testdaten, wenn dieselbe Datei oder die README ausdrücklich sagt, dass diese Namen erfunden sind. Nenne die Stelle dieser Aussage unter „Ausgenommen“.
+- Namen in Testdaten, wenn dieselbe Datei oder die README ausdrücklich sagt, dass sie erfunden sind. Ein allgemeiner Satz wie „All mock data“ genügt. Nenne die Stelle dieser Aussage unter „Ausgenommen“.
 
 **Telefonnummern:** Ein Fund ist jede Telefonnummer, auch in Notizen und Kommentaren. Kein Fund ist nur die Platzhalterform dieses Repos: Nach der Vorwahl stehen lauter Nullen, höchstens die letzte Ziffer ist anders, zum Beispiel `0170 0000000`. Andere Zahlen wie Bestellnummern, Beträge, Datumsangaben, Positionen und IDs sind keine Telefonnummern.
 
-**Anschriften:** Ein Fund ist jede Straße mit Hausnummer, mit oder ohne Postleitzahl und Ort. Ein Ort allein ist kein Fund. Kein Fund sind Platzhalter wie „Musterstraße 1, 12345 Musterstadt“ und Testdaten, die wie bei den Namen ausdrücklich als erfunden gekennzeichnet sind.
+**Anschriften:** Ein Fund ist jede Straße mit Hausnummer, mit oder ohne Postleitzahl und Ort. Ein Ort allein ist kein Fund. Kein Fund sind Platzhalter wie „Musterstraße 1, 12345 Musterstadt“ und Testdaten, die wie bei den Namen als erfunden gekennzeichnet sind. Auch hier genügt der allgemeine Satz.
 
 **Bankverbindungen:** Ein Fund ist jede IBAN, jede Kontonummer mit Bankleitzahl und jede Kartennummer, auch wenn die Prüfziffer nicht stimmt. IBAN, BIC und Bankname an derselben Stelle zählen zusammen als ein Fund. Kein Fund ist nur eine Nummer aus lauter Nullen nach dem Länderkürzel, zum Beispiel `DE00 0000 0000 0000 0000 00`.
 
@@ -63,14 +63,14 @@ Halte dich genau an diese Form. Lass die Tabelle bei 0 Funden weg.
 
 ```
 Ordner: <ordner>
-Ergebnis: <Anzahl> Funde
+Ergebnis: <Anzahl> Funde (bei einem: 1 Fund)
 
 | Nr. | Art | Datei und Zeile | Fund |
 |---|---|---|---|
 
 Skript: <Befehl>, Exit-Code, <Anzahl> Funde in diesem Ordner, <Anzahl> in anderen
 Gelesen: <alle Dateien>
-Ausgenommen: <Fall und Begründung, oder keine>
+Ausgenommen: <nur Grenzfälle mit Begründung, nicht jeder Platzhalter, oder keine>
 Nicht geprüft: Git-Verlauf<, dazu verlinkte Bilder mit Datei und Zeile>
 ```
 

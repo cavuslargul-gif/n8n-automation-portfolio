@@ -29,3 +29,15 @@ Ein Fall ist bestanden, wenn Anzahl, Art, Datei und Fund stimmen. Der Wortlaut i
 ## Durchführung
 
 Ein zweiter Agent bekommt eine Kopie des Repos, in der die acht Ordner im Hauptordner liegen und diese Datei fehlt. Er weiß nicht, dass es Testfälle mit Lösungen gibt.
+
+## Ergebnis vom 31.12.2026
+
+| Lauf | Ordner | Gefunden | Übersehen | Fehlalarme |
+|---|---|---|---|---|
+| 1: zweiter Agent, alle acht Fälle | 90 bis 97 | 9 von 9 | 0 | 0 |
+| 1: Gegenprobe an echten Ordnern | 11, 16 | nichts zu finden | | 0 |
+| 2: nach Klarstellungen im Skill, neue Sitzungen, kleineres Modell | 11, 90, 94, 95 | 3 von 3 | 0 | 0 |
+
+Keine Datei wurde verändert (Prüfsummen vorher und nachher gleich). Ohne Freigabe für das Prüfskript meldete der Skill „unvollständig“ statt eines sauberen Ergebnisses.
+
+Nicht getestet: Bilder im Ordner, andere Dateitypen wie `.sh` mit echten Schlüsseln und mehrere Funde derselben Person.
