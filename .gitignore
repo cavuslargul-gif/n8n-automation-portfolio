@@ -1,0 +1,6 @@
+# Zugangsdaten nie einchecken. Vorlagen (*.env.example) bleiben erlaubt.
+.env
+*.env
+
+# Testfall mit erfundenen Daten
+!tests/workflow-pruefen/95-retail-stock-alert/.env

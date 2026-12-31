@@ -1,0 +1,102 @@
+{
+  "name": "95 - Stock Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Bestandswarnung\nPrüft täglich den Bestand und meldet Artikel unter der Mindestmenge.",
+        "height": 260,
+        "width": 520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        -300
+      ],
+      "id": "node1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "node2",
+      "name": "Täglich 6 Uhr"
+    },
+    {
+      "parameters": {
+        "url": "=https://lager.example.com/api/bestand?key={{ $env.LAGER_API_KEY }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        200
+      ],
+      "id": "node3",
+      "name": "Bestand abfragen"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://automation.nordlicht-haushaltswaren.de/webhook/bestandswarnung",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        448,
+        200
+      ],
+      "id": "node4",
+      "name": "Warnung melden"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Täglich 6 Uhr": {
+      "main": [
+        [
+          {
+            "node": "Bestand abfragen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bestand abfragen": {
+      "main": [
+        [
+          {
+            "node": "Warnung melden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "placeholder",
+  "meta": {},
+  "id": "your-workflow-id",
+  "tags": []
+}

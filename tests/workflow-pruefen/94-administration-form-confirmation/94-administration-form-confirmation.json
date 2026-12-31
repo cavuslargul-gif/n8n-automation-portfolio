@@ -1,0 +1,129 @@
+{
+  "name": "94 - Form Confirmation",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Eingangsbestätigung\nBestätigt den Eingang und nennt das Aktenzeichen.\n\nTestdaten: Max Mustermann, max.mustermann@example.com, 0170 0000000, Musterstraße 1, 12345 Musterstadt, IBAN DE00 0000 0000 0000 0000 00\nAktenzeichen im Test: 2026-0171-448213",
+        "height": 260,
+        "width": 520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        -300
+      ],
+      "id": "node1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "id": "node2",
+      "name": "Testantrag"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "name",
+              "type": "string",
+              "value": "Max Mustermann"
+            },
+            {
+              "id": "a2",
+              "name": "email",
+              "type": "string",
+              "value": "max.mustermann@example.com"
+            },
+            {
+              "id": "a3",
+              "name": "telefon",
+              "type": "string",
+              "value": "0170 0000000"
+            },
+            {
+              "id": "a4",
+              "name": "aktenzeichen",
+              "type": "string",
+              "value": "2026-0171-448213"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        200
+      ],
+      "id": "node3",
+      "name": "Testdaten"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "=Eingang bestätigt: {{ $json.aktenzeichen }}",
+        "emailType": "text",
+        "message": "=Guten Tag {{ $json.name }},\n\nIhr Antrag ist eingegangen.\n\nIhre Sachbearbeitung\nantraege@example.com",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        200
+      ],
+      "id": "node4",
+      "name": "Bestätigung senden",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "your-gmail-credential-id",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Testantrag": {
+      "main": [
+        [
+          {
+            "node": "Testdaten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Testdaten": {
+      "main": [
+        [
+          {
+            "node": "Bestätigung senden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "placeholder",
+  "meta": {},
+  "id": "your-workflow-id",
+  "tags": []
+}
