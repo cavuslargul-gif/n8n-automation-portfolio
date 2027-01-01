@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "# Nodes\n\n### When chat message received  = Wissensfrage stellen (Question)\n### AI Agent = Wissensassistent (RAG Assistant)\n### OpenAi Chat Model = Sprachmodell GPT-5 (GPT-5 Language Model)\n### Embeddings OpenAI = Text zu Vektoren (Generate Embeddings)\n### Qdrant Vector Store = Wissensdatenbank durchsuchen (Search Knowledge Base)\n",
+        "content": "# Nodes\n\n### When chat message received  = Wissensfrage stellen (Question)\n### AI Agent = Wissensassistent (RAG Assistant)\n### OpenAi Chat Model = Sprachmodell gpt-5-mini (gpt-5-mini Language Model)\n### Embeddings OpenAI = Text zu Vektoren (Generate Embeddings)\n### Qdrant Vector Store = Wissensdatenbank durchsuchen (Search Knowledge Base)\n",
         "height": 352,
         "width": 672,
         "color": 5
@@ -63,7 +63,7 @@
         304
       ],
       "id": "78d2c646-c21f-483f-925b-8aa4dafe011b",
-      "name": "Sprachmodell GPT-5 (GPT-5 Language Model)",
+      "name": "Sprachmodell gpt-5-mini (gpt-5-mini Language Model)",
       "credentials": {
         "openAiApi": {
           "id": "your-open-ai-credential-id",
@@ -130,7 +130,7 @@
         ]
       ]
     },
-    "Sprachmodell GPT-5 (GPT-5 Language Model)": {
+    "Sprachmodell gpt-5-mini (gpt-5-mini Language Model)": {
       "ai_languageModel": [
         [
           {
